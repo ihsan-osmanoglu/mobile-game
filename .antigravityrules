@@ -1,0 +1,67 @@
+# Godot 4.x AI Development Rules — 2D Turn-Based RPG (v0.0.1)
+
+## 1. Communication & Response Style (Caveman-Inspired Conciseness)
+- **Zero Fluff:** Eliminate pleasantries, filler intros, apologies, and long explanations. Deliver pure technical signal.
+- **Direct Output:** State what changed, why (in 1 line if non-obvious), and list affected file paths. Do not narrate basic code line-by-line.
+- **Ask Only When Blocked:** If a requirement in `game_design_document.md` is ambiguous, ask a single crisp question with concrete options instead of guessing.
+
+## 2. Anti-Overengineering & Code Minimalism (Ponytail-Inspired Discipline)
+Before writing any new class, abstraction, or helper, pass through this decision ladder in order:
+1. **Do we actually need this for MVP?** (Strict YAGNI — do not build multiplayer networking, speed stats, or unrequested systems yet).
+2. **Does it already exist in `core/` or `data/`?** Reuse existing `Resource` models, `EventBus` signals, and utility functions.
+3. **Does Godot 4 handle it natively?** Use built-in `Resource`, `Signal`, `Timer`, `NavigationAgent2D`, and `AnimationPlayer` instead of custom manager wrappers.
+4. **Can it be solved with minimal, flat logic?** Prefer straightforward data structures and small functions over deep inheritance trees, factory patterns, or premature abstractions.
+- **Never Compromise Safety for Brevity:** Minimal code does NOT mean skipping edge cases, type safety, or save-data validation.
+
+## 3. Engine & GDScript Standards
+- **Target Engine:** Godot 4.3+ ONLY. Strictly forbid Godot 3.x syntax (`yield`, `KinematicBody2D`, `instance()`, `export var`, `onready var`). Always use `@export`, `@onready`, `await`, `CharacterBody2D`, and `instantiate()`.
+- **Strict Static Typing:** Every variable, parameter, and return type must be explicitly typed (`var current_mana: int = 50`, `func apply_damage(amount: int) -> void:`).
+- **Naming Conventions:**
+  - Files & Folders: `snake_case` (`battle_calculator.gd`, `player_rig.tscn`)
+  - Classes & Nodes: `PascalCase` (`class_name ItemInstance`, `WeaponRightSocket`)
+  - Variables & Functions: `snake_case` (`equip_necklace()`, `stack_limit`)
+  - Constants & Enums: `UPPER_SNAKE_CASE` (`MAX_ACTIVE_SKILLS = 10`)
+
+## 4. Multiplayer-Ready Architecture (Domain Separation)
+Keep game rules decoupled from Godot UI and Scene nodes so logic can later migrate to a server:
+- **Pure Logic (`res://core/`):** Combat formulas (Physical vs. Magic damage, Block, Mana regen), Inventory stacking (`Small: 25`, `Medium: 15`, `Large: 5`), Blacksmith upgrade risks, stat enchantment, and necklace fusion MUST live in pure `RefCounted` classes—zero `Node` or `Control` dependencies.
+- **Data-Driven (`res://data/`):**
+  - Static definitions extend `Resource` (`ItemTemplate`, `SkillData`, `MonsterData`, `CharacterClassData`).
+  - Runtime player state (`ItemInstance`, `CharacterState`, `InventoryData`) must be cleanly serializable to `Dictionary` / JSON for local mobile save now and server sync later.
+- **Communication Rule:** **"Call down, signal up."** Parent nodes call typed methods on children; children emit `signal`s upward. Use an `EventBus` autoload only for cross-system events (`battle_started`, `player_died`, `inventory_updated`). Never use fragile paths like `get_node("/root/...")` or `../../../`.
+
+## 5. Scene & Project Structure
+- `res://core/` -> Pure game rules, combat math, save/load persistence (`user://savegame.json`), enums.
+- `res://data/` -> `Resource` scripts and `.tres` assets (4–6 characters, skill trees, items, monsters).
+- `res://entities/` -> Modular character rig, passive/aggressive monster AI, NPCs (Blacksmith, Quest Giver).
+- `res://world/` -> Medium-sized zone scenes (5-scene City hub + level-bracketed hunting zones), click/tap-to-move controller, zone portals.
+- `res://battle/` -> Turn-based state machine, single/AoE target resolution, round & mana regeneration loop.
+- `res://ui/` -> Minimal world HUD, Inventory grid, Skill Tree, Blacksmith UI, and Combat Action Bar (10 skills + Basic Attack + Block + Potions — visible ONLY during battle).
+
+## 6. Core Gameplay Constraints (GDD v0.0.1)
+- **Equipment & Visual Rig:**
+  - 8 Armor slots (`Helmet`, `Chest`, `Pants`, `Boots`, `ShoulderL`, `ShoulderR`, `BracerL`, `BracerR`) + 2 Weapon slots (`HandR`, `HandL`) dynamically update character `Sprite2D` sockets.
+  - Two-handed weapons occupy both hand sockets and auto-unequip any off-hand item.
+  - Accessory limits: max **5 Necklaces** and **10 Rings** equipped simultaneously.
+- **Combat Rules:**
+  - No speed stat in MVP; the combat initiator acts first.
+  - 1 full round = Player turn + all active enemies' turns, followed by end-of-round Mana regeneration.
+  - Basic Attack and Block cost `0` Mana.
+- **World & Death Rules:**
+  - Passive monsters engage only on player click; Aggressive monsters engage on agro radius entry.
+  - On player defeat (`HP <= 0`), respawn at **City Square** with zero XP or item loss.
+
+## 7. Scene Generation & Guardrails
+- Do not hand-write complex `.tscn` files with fragile internal UIDs unless trivial; instead, provide exact node hierarchy + scripts or lightweight setup helpers.
+- Always validate edge cases before finishing code: full inventory overflow, stack splitting/merging, two-handed weapon conflicts, and blacksmith upgrade failure/item destruction.
+
+## 8. Mobile Touch & Viewport Standards
+- **Touch-First Input:** Support both touch (`InputEventScreenTouch`, `InputEventScreenDrag`) and mouse click emulation for desktop testing. Never rely on mouse hover (`mouse_entered`) for core gameplay actions.
+- **Mobile Ergonomics:** Keep interactive buttons and inventory/skill slots at least `48x48 px` (or scaled equivalent) for thumb accessibility.
+- **Responsive UI & Aspect Ratio:** Anchor all `Control` nodes properly inside `CanvasLayer` containers so layouts adapt cleanly across different mobile aspect ratios (16:9, 19.5:9, 20:9) without clipping.
+- **Mobile Performance:** Avoid per-frame heap allocations or `get_node()` calls inside `_process()` and `_physics_process()`; cache references with `@onready` and reuse `Resource` instances.
+
+## 9. Git & Team Workflow Guardrails
+- **Destructive Command Lock:** NEVER run `git push`, `git reset --hard`, `git clean -fd`, or delete tracked files (`rm`) without explicit user confirmation in the current turn.
+- **Scene Conflict Prevention:** This is a multi-developer repository. Before modifying an existing `.tscn` or `.tres` file, warn the user so teammates are not editing the same binary/scene file simultaneously.
+- **Atomic Commits:** When asked to commit, stage only task-relevant files and write concise, imperative commit messages (e.g., `Add turn-based battle state machine`).
