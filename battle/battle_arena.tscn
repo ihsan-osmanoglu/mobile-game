@@ -1,0 +1,366 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://battle/battle_arena.gd" id="1_nln3a"]
+[ext_resource type="PackedScene" path="res://entities/player_rig.tscn" id="2_u6tru"]
+[ext_resource type="Script" path="res://entities/player_rig.gd" id="3_nnu6j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1odmp"]
+bg_color = Color(0.12, 0.1, 0.12, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k78c8"]
+bg_color = Color(0.84, 0.22, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="BattleArena" type="CanvasLayer" unique_id=366114104]
+visible = false
+script = ExtResource("1_nln3a")
+
+[node name="ArenaBackdrop" type="ColorRect" parent="." unique_id=681892542]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="SkyBand" type="ColorRect" parent="ArenaBackdrop" unique_id=1835198362]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 0.56
+mouse_filter = 2
+color = Color(0.11, 0.14, 0.22, 1)
+
+[node name="ArenaFloor" type="ColorRect" parent="ArenaBackdrop" unique_id=1584184453]
+layout_mode = 0
+anchor_top = 0.56
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.17, 0.15, 0.13, 1)
+
+[node name="HorizonLine" type="ColorRect" parent="ArenaBackdrop" unique_id=550975582]
+layout_mode = 0
+anchor_top = 0.56
+anchor_right = 1.0
+anchor_bottom = 0.56
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(0.32, 0.28, 0.24, 1)
+
+[node name="ArenaStage" type="Control" parent="." unique_id=1015425663]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PlayerAnchor" type="Control" parent="ArenaStage" unique_id=610882261]
+anchors_preset = 0
+anchor_left = 0.22
+anchor_top = 0.54
+anchor_right = 0.22
+anchor_bottom = 0.54
+mouse_filter = 2
+
+[node name="PlayerShadow" type="Polygon2D" parent="ArenaStage/PlayerAnchor" unique_id=1368800759]
+position = Vector2(0, 62)
+color = Color(0.04, 0.04, 0.06, 0.55)
+polygon = PackedVector2Array(46, 0, 42.49846, 4.592201, 32.526913, 8.485281, 17.603437, 11.086555, 2.8166876e-15, 12, -17.603437, 11.086555, -32.526913, 8.485281, -42.49846, 4.592201, -46, 1.4695761e-15, -42.49846, -4.592201, -32.526913, -8.485281, -17.603437, -11.086555, -8.4500625e-15, -12, 17.603437, -11.086555, 32.526913, -8.485281, 42.49846, -4.592201)
+
+[node name="PlayerRig" type="Node2D" parent="ArenaStage/PlayerAnchor" unique_id=839871821 instance=ExtResource("2_u6tru")]
+scale = Vector2(2.2, 2.2)
+script = ExtResource("3_nnu6j")
+
+[node name="PlayerFloatSpawn" type="Control" parent="ArenaStage/PlayerAnchor" unique_id=1119787828]
+anchors_preset = 0
+offset_top = -116.0
+offset_bottom = -116.0
+mouse_filter = 2
+
+[node name="EnemyContainer" type="HBoxContainer" parent="ArenaStage" unique_id=359353086]
+layout_mode = 0
+anchor_left = 0.44
+anchor_top = 0.27
+anchor_right = 0.96
+anchor_bottom = 0.78
+mouse_filter = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="EnemySlot0" type="Control" parent="ArenaStage/EnemyContainer" unique_id=1287129540]
+custom_minimum_size = Vector2(140, 180)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TargetIndicator" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot0" unique_id=2069892041]
+visible = false
+position = Vector2(70, 126)
+color = Color(1, 0.84, 0.15, 0.92)
+polygon = PackedVector2Array(44, 0, 41.846485, 4.017221, 35.59675, 7.641208, 25.86255, 10.5172205, 13.596747, 12.363734, 2.694223e-15, 13, -13.596747, 12.363734, -25.86255, 10.5172205, -35.59675, 7.641208, -41.846485, 4.017221, -44, 1.5920409e-15, -41.846485, -4.017221, -35.59675, -7.641208, -25.86255, -10.5172205, -13.596747, -12.363734, -8.082669e-15, -13, 13.596747, -12.363734, 25.86255, -10.5172205, 35.59675, -7.641208, 41.846485, -4.017221)
+
+[node name="TargetIndicatorInner" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot0/TargetIndicator" unique_id=1760927472]
+color = Color(0.18, 0.14, 0.06, 0.7)
+polygon = PackedVector2Array(34, 0, 32.335922, 2.6266444, 27.506578, 4.996175, 19.9847, 6.8766446, 10.5065775, 8.083981, 2.0818996e-15, 8.5, -10.5065775, 8.083981, -19.9847, 6.8766446, -27.506578, 4.996175, -32.335922, 2.6266444, -34, 1.0409498e-15, -32.335922, -2.6266444, -27.506578, -4.996175, -19.9847, -6.8766446, -10.5065775, -8.083981, -6.2456987e-15, -8.5, 10.5065775, -8.083981, 19.9847, -6.8766446, 27.506578, -4.996175, 32.335922, -2.6266444)
+
+[node name="EnemyBody" type="Node2D" parent="ArenaStage/EnemyContainer/EnemySlot0" unique_id=589471077]
+position = Vector2(70, 82)
+
+[node name="Shadow" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot0/EnemyBody" unique_id=1983182625]
+position = Vector2(0, 42)
+color = Color(0.04, 0.04, 0.06, 0.5)
+polygon = PackedVector2Array(34, 0, 31.411903, 3.444151, 24.04163, 6.363961, 13.011237, 8.314916, 2.0818996e-15, 9, -13.011237, 8.314916, -24.04163, 6.363961, -31.411903, 3.444151, -34, 1.1021821e-15, -31.411903, -3.444151, -24.04163, -6.363961, -13.011237, -8.314916, -6.2456987e-15, -9, 13.011237, -8.314916, 24.04163, -6.363961, 31.411903, -3.444151)
+
+[node name="BodyShape" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot0/EnemyBody" unique_id=633650207]
+color = Color(0.68, 0.28, 0.24, 1)
+polygon = PackedVector2Array(-24, -34, 0, -44, 24, -34, 30, 10, 20, 38, -20, 38, -30, 10)
+
+[node name="CrestShape" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot0/EnemyBody" unique_id=1360827947]
+color = Color(0.92, 0.78, 0.45, 0.9)
+polygon = PackedVector2Array(-16, -36, -22, -52, -6, -40, 6, -40, 22, -52, 16, -36)
+
+[node name="EyeL" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot0/EnemyBody" unique_id=370798223]
+color = Color(1, 0.92, 0.4, 1)
+polygon = PackedVector2Array(-14, -16, -4, -12, -12, -8)
+
+[node name="EyeR" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot0/EnemyBody" unique_id=1065635479]
+color = Color(1, 0.92, 0.4, 1)
+polygon = PackedVector2Array(14, -16, 4, -12, 12, -8)
+
+[node name="EnemyNameLabel" type="Label" parent="ArenaStage/EnemyContainer/EnemySlot0" unique_id=271070977]
+layout_mode = 0
+offset_right = 140.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 3
+text = "Düşman"
+horizontal_alignment = 1
+
+[node name="EnemyHpBar" type="ProgressBar" parent="ArenaStage/EnemyContainer/EnemySlot0" unique_id=865046120]
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 138.0
+offset_right = 132.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_1odmp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_k78c8")
+show_percentage = false
+
+[node name="EnemyHpLabel" type="Label" parent="ArenaStage/EnemyContainer/EnemySlot0" unique_id=201699544]
+layout_mode = 0
+offset_top = 154.0
+offset_right = 140.0
+offset_bottom = 178.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 2
+text = "30 / 30"
+horizontal_alignment = 1
+
+[node name="EnemyFloatSpawn" type="Control" parent="ArenaStage/EnemyContainer/EnemySlot0" unique_id=1143439907]
+anchors_preset = 0
+offset_left = 70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 14.0
+mouse_filter = 2
+
+[node name="EnemyClickButton" type="Button" parent="ArenaStage/EnemyContainer/EnemySlot0" unique_id=1030485404]
+custom_minimum_size = Vector2(130, 150)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 8.0
+offset_right = 135.0
+offset_bottom = 158.0
+focus_mode = 0
+flat = true
+
+[node name="EnemySlot1" type="Control" parent="ArenaStage/EnemyContainer" unique_id=43481188]
+custom_minimum_size = Vector2(140, 180)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TargetIndicator" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot1" unique_id=259550367]
+visible = false
+position = Vector2(70, 126)
+color = Color(1, 0.84, 0.15, 0.92)
+polygon = PackedVector2Array(44, 0, 41.846485, 4.017221, 35.59675, 7.641208, 25.86255, 10.5172205, 13.596747, 12.363734, 2.694223e-15, 13, -13.596747, 12.363734, -25.86255, 10.5172205, -35.59675, 7.641208, -41.846485, 4.017221, -44, 1.5920409e-15, -41.846485, -4.017221, -35.59675, -7.641208, -25.86255, -10.5172205, -13.596747, -12.363734, -8.082669e-15, -13, 13.596747, -12.363734, 25.86255, -10.5172205, 35.59675, -7.641208, 41.846485, -4.017221)
+
+[node name="TargetIndicatorInner" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot1/TargetIndicator" unique_id=1364113297]
+color = Color(0.18, 0.14, 0.06, 0.7)
+polygon = PackedVector2Array(34, 0, 32.335922, 2.6266444, 27.506578, 4.996175, 19.9847, 6.8766446, 10.5065775, 8.083981, 2.0818996e-15, 8.5, -10.5065775, 8.083981, -19.9847, 6.8766446, -27.506578, 4.996175, -32.335922, 2.6266444, -34, 1.0409498e-15, -32.335922, -2.6266444, -27.506578, -4.996175, -19.9847, -6.8766446, -10.5065775, -8.083981, -6.2456987e-15, -8.5, 10.5065775, -8.083981, 19.9847, -6.8766446, 27.506578, -4.996175, 32.335922, -2.6266444)
+
+[node name="EnemyBody" type="Node2D" parent="ArenaStage/EnemyContainer/EnemySlot1" unique_id=1950187132]
+position = Vector2(70, 82)
+
+[node name="Shadow" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot1/EnemyBody" unique_id=1986541529]
+position = Vector2(0, 42)
+color = Color(0.04, 0.04, 0.06, 0.5)
+polygon = PackedVector2Array(34, 0, 31.411903, 3.444151, 24.04163, 6.363961, 13.011237, 8.314916, 2.0818996e-15, 9, -13.011237, 8.314916, -24.04163, 6.363961, -31.411903, 3.444151, -34, 1.1021821e-15, -31.411903, -3.444151, -24.04163, -6.363961, -13.011237, -8.314916, -6.2456987e-15, -9, 13.011237, -8.314916, 24.04163, -6.363961, 31.411903, -3.444151)
+
+[node name="BodyShape" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot1/EnemyBody" unique_id=1438657777]
+color = Color(0.68, 0.28, 0.24, 1)
+polygon = PackedVector2Array(-24, -34, 0, -44, 24, -34, 30, 10, 20, 38, -20, 38, -30, 10)
+
+[node name="CrestShape" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot1/EnemyBody" unique_id=699902234]
+color = Color(0.92, 0.78, 0.45, 0.9)
+polygon = PackedVector2Array(-16, -36, -22, -52, -6, -40, 6, -40, 22, -52, 16, -36)
+
+[node name="EyeL" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot1/EnemyBody" unique_id=1284654028]
+color = Color(1, 0.92, 0.4, 1)
+polygon = PackedVector2Array(-14, -16, -4, -12, -12, -8)
+
+[node name="EyeR" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot1/EnemyBody" unique_id=1775134550]
+color = Color(1, 0.92, 0.4, 1)
+polygon = PackedVector2Array(14, -16, 4, -12, 12, -8)
+
+[node name="EnemyNameLabel" type="Label" parent="ArenaStage/EnemyContainer/EnemySlot1" unique_id=817953878]
+layout_mode = 0
+offset_right = 140.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 3
+text = "Düşman"
+horizontal_alignment = 1
+
+[node name="EnemyHpBar" type="ProgressBar" parent="ArenaStage/EnemyContainer/EnemySlot1" unique_id=1863031839]
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 138.0
+offset_right = 132.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_1odmp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_k78c8")
+show_percentage = false
+
+[node name="EnemyHpLabel" type="Label" parent="ArenaStage/EnemyContainer/EnemySlot1" unique_id=1019896785]
+layout_mode = 0
+offset_top = 154.0
+offset_right = 140.0
+offset_bottom = 178.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 2
+text = "30 / 30"
+horizontal_alignment = 1
+
+[node name="EnemyFloatSpawn" type="Control" parent="ArenaStage/EnemyContainer/EnemySlot1" unique_id=777520175]
+anchors_preset = 0
+offset_left = 70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 14.0
+mouse_filter = 2
+
+[node name="EnemyClickButton" type="Button" parent="ArenaStage/EnemyContainer/EnemySlot1" unique_id=1347457431]
+custom_minimum_size = Vector2(130, 150)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 8.0
+offset_right = 135.0
+offset_bottom = 158.0
+focus_mode = 0
+flat = true
+
+[node name="EnemySlot2" type="Control" parent="ArenaStage/EnemyContainer" unique_id=486826831]
+custom_minimum_size = Vector2(140, 180)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="TargetIndicator" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot2" unique_id=1433710637]
+visible = false
+position = Vector2(70, 126)
+color = Color(1, 0.84, 0.15, 0.92)
+polygon = PackedVector2Array(44, 0, 41.846485, 4.017221, 35.59675, 7.641208, 25.86255, 10.5172205, 13.596747, 12.363734, 2.694223e-15, 13, -13.596747, 12.363734, -25.86255, 10.5172205, -35.59675, 7.641208, -41.846485, 4.017221, -44, 1.5920409e-15, -41.846485, -4.017221, -35.59675, -7.641208, -25.86255, -10.5172205, -13.596747, -12.363734, -8.082669e-15, -13, 13.596747, -12.363734, 25.86255, -10.5172205, 35.59675, -7.641208, 41.846485, -4.017221)
+
+[node name="TargetIndicatorInner" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot2/TargetIndicator" unique_id=1620672003]
+color = Color(0.18, 0.14, 0.06, 0.7)
+polygon = PackedVector2Array(34, 0, 32.335922, 2.6266444, 27.506578, 4.996175, 19.9847, 6.8766446, 10.5065775, 8.083981, 2.0818996e-15, 8.5, -10.5065775, 8.083981, -19.9847, 6.8766446, -27.506578, 4.996175, -32.335922, 2.6266444, -34, 1.0409498e-15, -32.335922, -2.6266444, -27.506578, -4.996175, -19.9847, -6.8766446, -10.5065775, -8.083981, -6.2456987e-15, -8.5, 10.5065775, -8.083981, 19.9847, -6.8766446, 27.506578, -4.996175, 32.335922, -2.6266444)
+
+[node name="EnemyBody" type="Node2D" parent="ArenaStage/EnemyContainer/EnemySlot2" unique_id=1646383230]
+position = Vector2(70, 82)
+
+[node name="Shadow" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot2/EnemyBody" unique_id=1310193625]
+position = Vector2(0, 42)
+color = Color(0.04, 0.04, 0.06, 0.5)
+polygon = PackedVector2Array(34, 0, 31.411903, 3.444151, 24.04163, 6.363961, 13.011237, 8.314916, 2.0818996e-15, 9, -13.011237, 8.314916, -24.04163, 6.363961, -31.411903, 3.444151, -34, 1.1021821e-15, -31.411903, -3.444151, -24.04163, -6.363961, -13.011237, -8.314916, -6.2456987e-15, -9, 13.011237, -8.314916, 24.04163, -6.363961, 31.411903, -3.444151)
+
+[node name="BodyShape" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot2/EnemyBody" unique_id=1843853733]
+color = Color(0.68, 0.28, 0.24, 1)
+polygon = PackedVector2Array(-24, -34, 0, -44, 24, -34, 30, 10, 20, 38, -20, 38, -30, 10)
+
+[node name="CrestShape" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot2/EnemyBody" unique_id=2070579264]
+color = Color(0.92, 0.78, 0.45, 0.9)
+polygon = PackedVector2Array(-16, -36, -22, -52, -6, -40, 6, -40, 22, -52, 16, -36)
+
+[node name="EyeL" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot2/EnemyBody" unique_id=1242513654]
+color = Color(1, 0.92, 0.4, 1)
+polygon = PackedVector2Array(-14, -16, -4, -12, -12, -8)
+
+[node name="EyeR" type="Polygon2D" parent="ArenaStage/EnemyContainer/EnemySlot2/EnemyBody" unique_id=1078227372]
+color = Color(1, 0.92, 0.4, 1)
+polygon = PackedVector2Array(14, -16, 4, -12, 12, -8)
+
+[node name="EnemyNameLabel" type="Label" parent="ArenaStage/EnemyContainer/EnemySlot2" unique_id=688442959]
+layout_mode = 0
+offset_right = 140.0
+offset_bottom = 22.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 3
+text = "Düşman"
+horizontal_alignment = 1
+
+[node name="EnemyHpBar" type="ProgressBar" parent="ArenaStage/EnemyContainer/EnemySlot2" unique_id=527194643]
+custom_minimum_size = Vector2(124, 14)
+layout_mode = 0
+offset_left = 8.0
+offset_top = 138.0
+offset_right = 132.0
+offset_bottom = 152.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_1odmp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_k78c8")
+show_percentage = false
+
+[node name="EnemyHpLabel" type="Label" parent="ArenaStage/EnemyContainer/EnemySlot2" unique_id=2040673477]
+layout_mode = 0
+offset_top = 154.0
+offset_right = 140.0
+offset_bottom = 178.0
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_outline_color = Color(0.05, 0.05, 0.08, 0.95)
+theme_override_constants/outline_size = 2
+text = "30 / 30"
+horizontal_alignment = 1
+
+[node name="EnemyFloatSpawn" type="Control" parent="ArenaStage/EnemyContainer/EnemySlot2" unique_id=1007152138]
+anchors_preset = 0
+offset_left = 70.0
+offset_top = 14.0
+offset_right = 70.0
+offset_bottom = 14.0
+mouse_filter = 2
+
+[node name="EnemyClickButton" type="Button" parent="ArenaStage/EnemyContainer/EnemySlot2" unique_id=1976430608]
+custom_minimum_size = Vector2(130, 150)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 8.0
+offset_right = 135.0
+offset_bottom = 158.0
+focus_mode = 0
+flat = true

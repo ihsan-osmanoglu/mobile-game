@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_ycb08"]
+
+[resource]
+script = ExtResource("1_ycb08")
+id = "whirlwind"
+display_name = "Kasırga Kesimi"
+description = "Tüm düşmanlara dönerek fiziksel hasar verir."
+mana_cost = 20
+target_type = 1
+power_multiplier = 1.2
+flat_bonus_damage = 3

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_xuanu"]
+
+[sub_resource type="Gradient" id="Gradient_mmmrn"]
+colors = PackedColorArray(0.55, 0.33, 0.16, 1, 0.55, 0.33, 0.16, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o4rvf"]
+gradient = SubResource("Gradient_mmmrn")
+width = 28
+height = 32
+
+[resource]
+script = ExtResource("1_xuanu")
+id = "chest_leather"
+display_name = "Deri Zırh"
+item_type = 0
+armor_slot = 2
+size_class = 2
+bonus_vit = 3
+bonus_def = 5
+icon_texture = SubResource("GradientTexture2D_o4rvf")
+equip_texture = SubResource("GradientTexture2D_o4rvf")

@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player_rig.gd" id="1_qyg1k"]
+
+[sub_resource type="Gradient" id="Gradient_qly61"]
+colors = PackedColorArray(0.24, 0.3, 0.42, 1, 0.204, 0.25500003, 0.357, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_qsoyl"]
+gradient = SubResource("Gradient_qly61")
+width = 22
+height = 20
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_6nm46"]
+colors = PackedColorArray(0.18, 0.14, 0.12, 1, 0.15300001, 0.119, 0.102, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_i623q"]
+gradient = SubResource("Gradient_6nm46")
+width = 24
+height = 10
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_ef06p"]
+colors = PackedColorArray(0.32, 0.42, 0.54, 1, 0.272, 0.357, 0.45900002, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tjdhl"]
+gradient = SubResource("Gradient_ef06p")
+width = 26
+height = 28
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_x08pd"]
+colors = PackedColorArray(0.84, 0.7, 0.56, 1, 0.714, 0.595, 0.476, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dchgp"]
+gradient = SubResource("Gradient_x08pd")
+width = 8
+height = 16
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_kdgjc"]
+colors = PackedColorArray(0.84, 0.7, 0.56, 1, 0.714, 0.595, 0.476, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q0i8f"]
+gradient = SubResource("Gradient_kdgjc")
+width = 8
+height = 16
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_0i614"]
+colors = PackedColorArray(0.28, 0.36, 0.48, 1, 0.238, 0.30600002, 0.408, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oprnr"]
+gradient = SubResource("Gradient_0i614")
+width = 12
+height = 12
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_8rie4"]
+colors = PackedColorArray(0.28, 0.36, 0.48, 1, 0.238, 0.30600002, 0.408, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dp3pk"]
+gradient = SubResource("Gradient_8rie4")
+width = 12
+height = 12
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_cgp7q"]
+colors = PackedColorArray(0.9, 0.76, 0.62, 1, 0.765, 0.646, 0.527, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1n8aq"]
+gradient = SubResource("Gradient_cgp7q")
+width = 22
+height = 20
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_28s6d"]
+colors = PackedColorArray(0.82, 0.84, 0.88, 1, 0.697, 0.714, 0.748, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cicqb"]
+gradient = SubResource("Gradient_28s6d")
+width = 10
+height = 24
+fill_to = Vector2(0, 1)
+
+[sub_resource type="Gradient" id="Gradient_hj0ki"]
+colors = PackedColorArray(0.82, 0.84, 0.88, 1, 0.697, 0.714, 0.748, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fruft"]
+gradient = SubResource("Gradient_hj0ki")
+width = 10
+height = 24
+fill_to = Vector2(0, 1)
+
+[node name="PlayerRig" type="Node2D" unique_id=839871821]
+script = ExtResource("1_qyg1k")
+
+[node name="Pants" type="Sprite2D" parent="." unique_id=1623719684]
+position = Vector2(0, 10)
+texture = SubResource("GradientTexture2D_qsoyl")
+
+[node name="Boots" type="Sprite2D" parent="." unique_id=873851427]
+position = Vector2(0, 22)
+texture = SubResource("GradientTexture2D_i623q")
+
+[node name="Chest" type="Sprite2D" parent="." unique_id=1063266363]
+position = Vector2(0, -10)
+texture = SubResource("GradientTexture2D_tjdhl")
+
+[node name="BracerL" type="Sprite2D" parent="." unique_id=1786507433]
+position = Vector2(-19, -4)
+texture = SubResource("GradientTexture2D_dchgp")
+
+[node name="BracerR" type="Sprite2D" parent="." unique_id=556668896]
+position = Vector2(19, -4)
+texture = SubResource("GradientTexture2D_q0i8f")
+
+[node name="ShoulderL" type="Sprite2D" parent="." unique_id=611951393]
+position = Vector2(-18, -18)
+texture = SubResource("GradientTexture2D_oprnr")
+
+[node name="ShoulderR" type="Sprite2D" parent="." unique_id=2005778564]
+position = Vector2(18, -18)
+texture = SubResource("GradientTexture2D_dp3pk")
+
+[node name="Helmet" type="Sprite2D" parent="." unique_id=15297412]
+position = Vector2(0, -34)
+texture = SubResource("GradientTexture2D_1n8aq")
+
+[node name="HandL" type="Sprite2D" parent="." unique_id=823750772]
+visible = false
+position = Vector2(-24, -4)
+texture = SubResource("GradientTexture2D_cicqb")
+
+[node name="HandR" type="Sprite2D" parent="." unique_id=29990905]
+visible = false
+position = Vector2(24, -4)
+texture = SubResource("GradientTexture2D_fruft")

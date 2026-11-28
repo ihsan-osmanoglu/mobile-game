@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_0ylfw"]
+
+[sub_resource type="Gradient" id="Gradient_7bs0b"]
+colors = PackedColorArray(0.15, 0.72, 0.92, 1, 0.15, 0.72, 0.92, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jd2sd"]
+gradient = SubResource("Gradient_7bs0b")
+width = 16
+height = 16
+
+[resource]
+script = ExtResource("1_0ylfw")
+id = "ring_sapphire"
+display_name = "Safir Yüzük"
+item_type = 4
+bonus_str = 2
+bonus_def = 3
+icon_texture = SubResource("GradientTexture2D_jd2sd")
+equip_texture = SubResource("GradientTexture2D_jd2sd")

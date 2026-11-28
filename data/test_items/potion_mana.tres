@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_5i6le"]
+
+[sub_resource type="Gradient" id="Gradient_yltjw"]
+colors = PackedColorArray(0.2, 0.45, 0.95, 1, 0.2, 0.45, 0.95, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2ly73"]
+gradient = SubResource("Gradient_yltjw")
+width = 16
+height = 16
+
+[resource]
+script = ExtResource("1_5i6le")
+id = "potion_mana"
+display_name = "Mana İksiri"
+item_type = 5
+restore_mana = 40
+icon_texture = SubResource("GradientTexture2D_2ly73")
+equip_texture = SubResource("GradientTexture2D_2ly73")

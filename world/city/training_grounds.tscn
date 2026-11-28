@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bo1t4qe0kpesf"]
+
+[ext_resource type="Script" uid="uid://dpikut51iqjwf" path="res://world/zone_portal.gd" id="1_6ponm"]
+[ext_resource type="Script" uid="uid://c6wq2d3ofmi0" path="res://entities/battle_trigger.gd" id="2_631la"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_631la"]
+size = Vector2(140, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gkql1"]
+size = Vector2(120, 100)
+
+[node name="TrainingGrounds" type="Node2D" unique_id=382130997]
+
+[node name="Ground" type="Polygon2D" parent="." unique_id=1089633699]
+color = Color(0.18, 0.21, 0.28, 1)
+polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
+
+[node name="ZoneTitle" type="Label" parent="." unique_id=879336950]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 24.0
+offset_bottom = 20.0
+text = "Eğitim / Skill Ustaları Alanı"
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1693355334]
+
+[node name="DefaultSpawn" type="Marker2D" parent="SpawnPoints" unique_id=1266676664]
+position = Vector2(640, 360)
+
+[node name="FromCitySquare" type="Marker2D" parent="SpawnPoints" unique_id=1556328423]
+position = Vector2(640, 190)
+
+[node name="Portals" type="Node2D" parent="." unique_id=1924984817]
+
+[node name="ToCitySquare" type="Area2D" parent="Portals" unique_id=331138840]
+position = Vector2(640, 70)
+script = ExtResource("1_6ponm")
+target_scene_path = "res://world/city/city_square.tscn"
+target_spawn_point = "FromTraining"
+portal_label = "Şehir Meydanı"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToCitySquare" unique_id=301652983]
+shape = SubResource("RectangleShape2D_631la")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToCitySquare" unique_id=1331746444]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-70, -35, 70, -35, 70, 35, -70, 35)
+
+[node name="Label" type="Label" parent="Portals/ToCitySquare" unique_id=1806158555]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Şehir Meydanı"
+
+[node name="TrainingEncounter" type="Area2D" parent="." unique_id=1083368203]
+position = Vector2(640, 480)
+script = ExtResource("2_631la")
+trigger_label = "Eğitim Kuklası & Zayıf Kurt"
+enemies_data = Array[Dictionary]([{
+"attack": 10,
+"damage_type": "PHYSICAL",
+"hp": 45,
+"magic_res": 1,
+"max_hp": 45,
+"name": "Zayıf Kurt",
+"phys_def": 2
+}, {
+"attack": 6,
+"damage_type": "PHYSICAL",
+"hp": 60,
+"magic_res": 2,
+"max_hp": 60,
+"name": "Eğitim Kuklası",
+"phys_def": 4
+}])
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrainingEncounter" unique_id=1867871594]
+shape = SubResource("RectangleShape2D_gkql1")
+
+[node name="Visual" type="Polygon2D" parent="TrainingEncounter" unique_id=117970523]
+color = Color(0.85, 0.35, 0.2, 0.78)
+polygon = PackedVector2Array(-60, -50, 60, -50, 60, 50, -60, 50)
+
+[node name="Label" type="Label" parent="TrainingEncounter" unique_id=1658058479]
+offset_left = -110.0
+offset_top = -95.0
+offset_right = 110.0
+offset_bottom = -52.0
+text = "Eğitim Kuklası & Zayıf Kurt
+(Savaş için Tıkla)"
+horizontal_alignment = 1

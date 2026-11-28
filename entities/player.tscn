@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/player_controller.gd" id="1_b0kkn"]
+[ext_resource type="Script" path="res://entities/player_rig.gd" id="2_e4p34"]
+[ext_resource type="PackedScene" path="res://entities/player_rig.tscn" id="2_rfe5m"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rfe5m"]
+radius = 16.0
+height = 48.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1923641246]
+script = ExtResource("1_b0kkn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1974258265]
+shape = SubResource("CapsuleShape2D_rfe5m")
+
+[node name="PlayerRig" type="Node2D" parent="." unique_id=839871821 instance=ExtResource("2_rfe5m")]
+script = ExtResource("2_e4p34")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=747150607]
+position_smoothing_enabled = true

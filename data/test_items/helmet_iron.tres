@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_t38p5"]
+
+[sub_resource type="Gradient" id="Gradient_8k5ln"]
+colors = PackedColorArray(0.28, 0.45, 0.72, 1, 0.28, 0.45, 0.72, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_e6fev"]
+gradient = SubResource("Gradient_8k5ln")
+width = 24
+height = 16
+
+[resource]
+script = ExtResource("1_t38p5")
+id = "helmet_iron"
+display_name = "Demir Miğfer"
+item_type = 0
+armor_slot = 1
+size_class = 2
+bonus_vit = 1
+bonus_def = 3
+icon_texture = SubResource("GradientTexture2D_e6fev")
+equip_texture = SubResource("GradientTexture2D_e6fev")

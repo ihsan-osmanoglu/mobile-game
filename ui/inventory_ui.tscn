@@ -1,0 +1,3122 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/inventory_ui.gd" id="1_7v2e4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wij5n"]
+bg_color = Color(0.11, 0.13, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.42, 0.54, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="InventoryUI" type="Control" unique_id=1179662302]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_7v2e4")
+
+[node name="BagToggleButton" type="Button" parent="." unique_id=1180301287]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 48)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 64.0
+grow_horizontal = 0
+text = "Çanta"
+
+[node name="InventoryWindow" type="Control" parent="." unique_id=651104112]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="InventoryWindow" unique_id=1055029454]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="WindowMargin" type="MarginContainer" parent="InventoryWindow" unique_id=1155838874]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="MainPanel" type="PanelContainer" parent="InventoryWindow/WindowMargin" unique_id=1374936353]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wij5n")
+
+[node name="ContentMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel" unique_id=1299881656]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="MainVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin" unique_id=727463710]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderBar" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox" unique_id=1734638324]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/HeaderBar" unique_id=1849177658]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Envanter & Ekipman"
+vertical_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/HeaderBar" unique_id=73618345]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "STR: 10  |  INT: 10  |  VIT: 10  |  DEF: 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/HeaderBar" unique_id=2072306573]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 48)
+layout_mode = 2
+text = "Kapat"
+
+[node name="BodyHBox" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox" unique_id=642951890]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="EquipmentScroll" type="ScrollContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox" unique_id=347958504]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+
+[node name="EquipmentVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll" unique_id=723341184]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="ArmorHeader" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=1031330357]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Zırhlar (8)"
+
+[node name="ArmorGrid" type="GridContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=2097289262]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 4
+
+[node name="Helmet" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=1783020490]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Helmet" unique_id=791788579]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Helmet/SlotMargin" unique_id=1453595496]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Helmet/SlotMargin/SlotVBox" unique_id=83498644]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Helmet/SlotMargin/SlotVBox/TopRow" unique_id=2139862484]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Helmet/SlotMargin/SlotVBox/TopRow" unique_id=1240069952]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Helmet/SlotMargin/SlotVBox" unique_id=1476382528]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Helmet"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Helmet/SlotMargin/SlotVBox" unique_id=889645855]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Chest" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=1966748247]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Chest" unique_id=1964913133]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Chest/SlotMargin" unique_id=1914156877]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Chest/SlotMargin/SlotVBox" unique_id=863154198]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Chest/SlotMargin/SlotVBox/TopRow" unique_id=322762541]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Chest/SlotMargin/SlotVBox/TopRow" unique_id=198277940]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Chest/SlotMargin/SlotVBox" unique_id=439732344]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Chest"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Chest/SlotMargin/SlotVBox" unique_id=171041859]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Pants" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=871677701]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Pants" unique_id=1790970675]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Pants/SlotMargin" unique_id=709233933]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Pants/SlotMargin/SlotVBox" unique_id=26507546]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Pants/SlotMargin/SlotVBox/TopRow" unique_id=28435068]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Pants/SlotMargin/SlotVBox/TopRow" unique_id=1109463859]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Pants/SlotMargin/SlotVBox" unique_id=2063241890]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Pants"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Pants/SlotMargin/SlotVBox" unique_id=764425208]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Boots" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=56218559]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Boots" unique_id=762482883]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Boots/SlotMargin" unique_id=788659647]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Boots/SlotMargin/SlotVBox" unique_id=1798114114]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Boots/SlotMargin/SlotVBox/TopRow" unique_id=1385204574]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Boots/SlotMargin/SlotVBox/TopRow" unique_id=883961871]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Boots/SlotMargin/SlotVBox" unique_id=1684819861]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Boots"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/Boots/SlotMargin/SlotVBox" unique_id=2003408236]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="ShoulderL" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=1047187558]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderL" unique_id=1264260975]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderL/SlotMargin" unique_id=918091761]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderL/SlotMargin/SlotVBox" unique_id=991804473]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderL/SlotMargin/SlotVBox/TopRow" unique_id=1505709627]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderL/SlotMargin/SlotVBox/TopRow" unique_id=1833929298]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderL/SlotMargin/SlotVBox" unique_id=1488661347]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "ShoulderL"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderL/SlotMargin/SlotVBox" unique_id=148789627]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="ShoulderR" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=608026303]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderR" unique_id=1932978993]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderR/SlotMargin" unique_id=659632019]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderR/SlotMargin/SlotVBox" unique_id=1286191551]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderR/SlotMargin/SlotVBox/TopRow" unique_id=1627367587]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderR/SlotMargin/SlotVBox/TopRow" unique_id=532777337]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderR/SlotMargin/SlotVBox" unique_id=316896372]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "ShoulderR"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/ShoulderR/SlotMargin/SlotVBox" unique_id=1227373013]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="BracerL" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=68088086]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerL" unique_id=2035255526]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerL/SlotMargin" unique_id=1030374804]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerL/SlotMargin/SlotVBox" unique_id=1989931520]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerL/SlotMargin/SlotVBox/TopRow" unique_id=1815968583]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerL/SlotMargin/SlotVBox/TopRow" unique_id=1808468289]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerL/SlotMargin/SlotVBox" unique_id=1427239023]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "BracerL"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerL/SlotMargin/SlotVBox" unique_id=1034953445]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="BracerR" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid" unique_id=1381953548]
+custom_minimum_size = Vector2(72, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerR" unique_id=958620634]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerR/SlotMargin" unique_id=1582407976]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerR/SlotMargin/SlotVBox" unique_id=1968251598]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerR/SlotMargin/SlotVBox/TopRow" unique_id=369952382]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerR/SlotMargin/SlotVBox/TopRow" unique_id=514428850]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerR/SlotMargin/SlotVBox" unique_id=1982874873]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "BracerR"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/ArmorGrid/BracerR/SlotMargin/SlotVBox" unique_id=1106557588]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="WeaponHeader" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=214625087]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Silahlar (2)"
+
+[node name="WeaponGrid" type="GridContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=1663985134]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="HandR" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid" unique_id=2001177644]
+custom_minimum_size = Vector2(120, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandR" unique_id=1414337079]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandR/SlotMargin" unique_id=1854984384]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandR/SlotMargin/SlotVBox" unique_id=1873099176]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandR/SlotMargin/SlotVBox/TopRow" unique_id=158813098]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandR/SlotMargin/SlotVBox/TopRow" unique_id=1267886992]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandR/SlotMargin/SlotVBox" unique_id=644762542]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "HandR"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandR/SlotMargin/SlotVBox" unique_id=1915527402]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="HandL" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid" unique_id=804111437]
+custom_minimum_size = Vector2(120, 56)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandL" unique_id=29105381]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandL/SlotMargin" unique_id=352818734]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandL/SlotMargin/SlotVBox" unique_id=773813874]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandL/SlotMargin/SlotVBox/TopRow" unique_id=1178147189]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandL/SlotMargin/SlotVBox/TopRow" unique_id=1890522374]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandL/SlotMargin/SlotVBox" unique_id=789312907]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "HandL"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/WeaponGrid/HandL/SlotMargin/SlotVBox" unique_id=1800322312]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="NecklaceHeader" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=304919543]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Kolyeler (0/5)"
+
+[node name="NecklaceGrid" type="GridContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=1630800908]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="Necklace0" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid" unique_id=283835260]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace0" unique_id=1850110131]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace0/SlotMargin" unique_id=156410549]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace0/SlotMargin/SlotVBox" unique_id=995212614]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace0/SlotMargin/SlotVBox/TopRow" unique_id=1012724289]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace0/SlotMargin/SlotVBox/TopRow" unique_id=1038658370]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace0/SlotMargin/SlotVBox" unique_id=448574959]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Necklace0"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace0/SlotMargin/SlotVBox" unique_id=588909275]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Necklace1" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid" unique_id=1593720704]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace1" unique_id=198153398]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace1/SlotMargin" unique_id=126336245]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace1/SlotMargin/SlotVBox" unique_id=801799991]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace1/SlotMargin/SlotVBox/TopRow" unique_id=1156980719]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace1/SlotMargin/SlotVBox/TopRow" unique_id=1787222662]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace1/SlotMargin/SlotVBox" unique_id=481317636]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Necklace1"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace1/SlotMargin/SlotVBox" unique_id=1857163636]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Necklace2" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid" unique_id=121137106]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace2" unique_id=123635148]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace2/SlotMargin" unique_id=1399274775]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace2/SlotMargin/SlotVBox" unique_id=263038682]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace2/SlotMargin/SlotVBox/TopRow" unique_id=347244720]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace2/SlotMargin/SlotVBox/TopRow" unique_id=793723438]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace2/SlotMargin/SlotVBox" unique_id=341494775]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Necklace2"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace2/SlotMargin/SlotVBox" unique_id=1542983350]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Necklace3" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid" unique_id=1786061046]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace3" unique_id=345912527]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace3/SlotMargin" unique_id=602621165]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace3/SlotMargin/SlotVBox" unique_id=373266775]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace3/SlotMargin/SlotVBox/TopRow" unique_id=466405254]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace3/SlotMargin/SlotVBox/TopRow" unique_id=2009738443]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace3/SlotMargin/SlotVBox" unique_id=1229521568]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Necklace3"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace3/SlotMargin/SlotVBox" unique_id=1407491417]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Necklace4" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid" unique_id=605923097]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace4" unique_id=695737949]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace4/SlotMargin" unique_id=1305040463]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace4/SlotMargin/SlotVBox" unique_id=1879178619]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace4/SlotMargin/SlotVBox/TopRow" unique_id=688708419]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace4/SlotMargin/SlotVBox/TopRow" unique_id=285359821]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace4/SlotMargin/SlotVBox" unique_id=1792988452]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Necklace4"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/NecklaceGrid/Necklace4/SlotMargin/SlotVBox" unique_id=413312725]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="RingHeader" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=666220028]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Yüzükler (0/10)"
+
+[node name="RingGrid" type="GridContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox" unique_id=8805586]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="Ring0" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=718952609]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring0" unique_id=202223869]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring0/SlotMargin" unique_id=889137347]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring0/SlotMargin/SlotVBox" unique_id=1809026255]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring0/SlotMargin/SlotVBox/TopRow" unique_id=387545399]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring0/SlotMargin/SlotVBox/TopRow" unique_id=212496025]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring0/SlotMargin/SlotVBox" unique_id=972640765]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring0"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring0/SlotMargin/SlotVBox" unique_id=1495637643]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring1" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=1152078019]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring1" unique_id=611729351]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring1/SlotMargin" unique_id=2066370007]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring1/SlotMargin/SlotVBox" unique_id=1896244550]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring1/SlotMargin/SlotVBox/TopRow" unique_id=1979669277]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring1/SlotMargin/SlotVBox/TopRow" unique_id=159730605]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring1/SlotMargin/SlotVBox" unique_id=1051987156]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring1"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring1/SlotMargin/SlotVBox" unique_id=2107819795]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring2" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=1067646492]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring2" unique_id=1704835728]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring2/SlotMargin" unique_id=1721805428]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring2/SlotMargin/SlotVBox" unique_id=1877811416]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring2/SlotMargin/SlotVBox/TopRow" unique_id=1367602978]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring2/SlotMargin/SlotVBox/TopRow" unique_id=535778656]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring2/SlotMargin/SlotVBox" unique_id=706345877]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring2"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring2/SlotMargin/SlotVBox" unique_id=1654010728]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring3" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=146720521]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring3" unique_id=1007098444]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring3/SlotMargin" unique_id=1400224545]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring3/SlotMargin/SlotVBox" unique_id=1670214137]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring3/SlotMargin/SlotVBox/TopRow" unique_id=1915164804]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring3/SlotMargin/SlotVBox/TopRow" unique_id=1877791640]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring3/SlotMargin/SlotVBox" unique_id=2120348318]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring3"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring3/SlotMargin/SlotVBox" unique_id=615852658]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring4" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=275072172]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring4" unique_id=201830358]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring4/SlotMargin" unique_id=1232039683]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring4/SlotMargin/SlotVBox" unique_id=933900673]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring4/SlotMargin/SlotVBox/TopRow" unique_id=59261589]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring4/SlotMargin/SlotVBox/TopRow" unique_id=796167152]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring4/SlotMargin/SlotVBox" unique_id=272444560]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring4"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring4/SlotMargin/SlotVBox" unique_id=1938150286]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring5" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=977810638]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring5" unique_id=1240692263]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring5/SlotMargin" unique_id=888835871]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring5/SlotMargin/SlotVBox" unique_id=654504958]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring5/SlotMargin/SlotVBox/TopRow" unique_id=84512424]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring5/SlotMargin/SlotVBox/TopRow" unique_id=920524357]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring5/SlotMargin/SlotVBox" unique_id=1496664637]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring5"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring5/SlotMargin/SlotVBox" unique_id=1627358687]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring6" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=1741466430]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring6" unique_id=1279767834]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring6/SlotMargin" unique_id=592102490]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring6/SlotMargin/SlotVBox" unique_id=529964394]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring6/SlotMargin/SlotVBox/TopRow" unique_id=7883760]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring6/SlotMargin/SlotVBox/TopRow" unique_id=700353435]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring6/SlotMargin/SlotVBox" unique_id=1255281228]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring6"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring6/SlotMargin/SlotVBox" unique_id=1074856093]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring7" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=720548173]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring7" unique_id=668399162]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring7/SlotMargin" unique_id=1488408388]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring7/SlotMargin/SlotVBox" unique_id=1477764880]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring7/SlotMargin/SlotVBox/TopRow" unique_id=367932974]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring7/SlotMargin/SlotVBox/TopRow" unique_id=115635163]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring7/SlotMargin/SlotVBox" unique_id=990985490]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring7"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring7/SlotMargin/SlotVBox" unique_id=845165695]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring8" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=1733435555]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring8" unique_id=1363853724]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring8/SlotMargin" unique_id=585027029]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring8/SlotMargin/SlotVBox" unique_id=1056671347]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring8/SlotMargin/SlotVBox/TopRow" unique_id=368088166]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring8/SlotMargin/SlotVBox/TopRow" unique_id=589435449]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring8/SlotMargin/SlotVBox" unique_id=469923992]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring8"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring8/SlotMargin/SlotVBox" unique_id=316979323]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Ring9" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid" unique_id=354544371]
+custom_minimum_size = Vector2(56, 52)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring9" unique_id=596708914]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring9/SlotMargin" unique_id=283585683]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring9/SlotMargin/SlotVBox" unique_id=1650132712]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring9/SlotMargin/SlotVBox/TopRow" unique_id=1876818974]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring9/SlotMargin/SlotVBox/TopRow" unique_id=883346992]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring9/SlotMargin/SlotVBox" unique_id=131464824]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Ring9"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/EquipmentScroll/EquipmentVBox/RingGrid/Ring9/SlotMargin/SlotVBox" unique_id=134738496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="BagScroll" type="ScrollContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox" unique_id=411028623]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.2
+
+[node name="BagVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll" unique_id=655241171]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="BagHeader" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox" unique_id=1215110948]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Çanta (0/30)"
+
+[node name="BagGrid" type="GridContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox" unique_id=1014462763]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 6
+
+[node name="Slot0" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1733714657]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot0" unique_id=206138836]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot0/SlotMargin" unique_id=490915504]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot0/SlotMargin/SlotVBox" unique_id=1790043936]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot0/SlotMargin/SlotVBox/TopRow" unique_id=1994193994]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot0/SlotMargin/SlotVBox/TopRow" unique_id=1168822617]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot0/SlotMargin/SlotVBox" unique_id=571153750]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot0"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot0/SlotMargin/SlotVBox" unique_id=1493798126]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot1" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1054627715]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot1" unique_id=980336601]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot1/SlotMargin" unique_id=2058585520]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot1/SlotMargin/SlotVBox" unique_id=2041577093]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot1/SlotMargin/SlotVBox/TopRow" unique_id=212059967]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot1/SlotMargin/SlotVBox/TopRow" unique_id=1407970628]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot1/SlotMargin/SlotVBox" unique_id=27789223]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot1"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot1/SlotMargin/SlotVBox" unique_id=153945734]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot2" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1423494200]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot2" unique_id=1081645840]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot2/SlotMargin" unique_id=969034095]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot2/SlotMargin/SlotVBox" unique_id=1825610727]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot2/SlotMargin/SlotVBox/TopRow" unique_id=299338971]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot2/SlotMargin/SlotVBox/TopRow" unique_id=44627546]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot2/SlotMargin/SlotVBox" unique_id=1577949751]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot2"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot2/SlotMargin/SlotVBox" unique_id=1577684378]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot3" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=2029711566]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot3" unique_id=43694294]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot3/SlotMargin" unique_id=2099493634]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot3/SlotMargin/SlotVBox" unique_id=807286777]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot3/SlotMargin/SlotVBox/TopRow" unique_id=275572385]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot3/SlotMargin/SlotVBox/TopRow" unique_id=1716908625]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot3/SlotMargin/SlotVBox" unique_id=1003437983]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot3"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot3/SlotMargin/SlotVBox" unique_id=13535108]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot4" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=2014799216]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot4" unique_id=2089881833]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot4/SlotMargin" unique_id=508118779]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot4/SlotMargin/SlotVBox" unique_id=711665988]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot4/SlotMargin/SlotVBox/TopRow" unique_id=1177978710]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot4/SlotMargin/SlotVBox/TopRow" unique_id=177866992]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot4/SlotMargin/SlotVBox" unique_id=2032575329]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot4"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot4/SlotMargin/SlotVBox" unique_id=515576182]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot5" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1654349905]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot5" unique_id=693122117]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot5/SlotMargin" unique_id=955509114]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot5/SlotMargin/SlotVBox" unique_id=2036183150]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot5/SlotMargin/SlotVBox/TopRow" unique_id=1800898688]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot5/SlotMargin/SlotVBox/TopRow" unique_id=835875759]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot5/SlotMargin/SlotVBox" unique_id=368178797]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot5"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot5/SlotMargin/SlotVBox" unique_id=52097002]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot6" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1711379053]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot6" unique_id=1255205996]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot6/SlotMargin" unique_id=131997751]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot6/SlotMargin/SlotVBox" unique_id=2110938218]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot6/SlotMargin/SlotVBox/TopRow" unique_id=1531243001]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot6/SlotMargin/SlotVBox/TopRow" unique_id=331180276]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot6/SlotMargin/SlotVBox" unique_id=1180275117]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot6"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot6/SlotMargin/SlotVBox" unique_id=48991749]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot7" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=789498352]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot7" unique_id=208804897]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot7/SlotMargin" unique_id=1753802003]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot7/SlotMargin/SlotVBox" unique_id=1781796260]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot7/SlotMargin/SlotVBox/TopRow" unique_id=2066421000]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot7/SlotMargin/SlotVBox/TopRow" unique_id=1872138448]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot7/SlotMargin/SlotVBox" unique_id=1875419276]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot7"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot7/SlotMargin/SlotVBox" unique_id=1130011580]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot8" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1233910663]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot8" unique_id=1175282133]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot8/SlotMargin" unique_id=1410571498]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot8/SlotMargin/SlotVBox" unique_id=1491016313]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot8/SlotMargin/SlotVBox/TopRow" unique_id=467757636]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot8/SlotMargin/SlotVBox/TopRow" unique_id=1236121365]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot8/SlotMargin/SlotVBox" unique_id=965250160]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot8"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot8/SlotMargin/SlotVBox" unique_id=1498345188]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot9" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=621045962]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot9" unique_id=1987510416]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot9/SlotMargin" unique_id=1561515480]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot9/SlotMargin/SlotVBox" unique_id=103299571]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot9/SlotMargin/SlotVBox/TopRow" unique_id=1147181732]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot9/SlotMargin/SlotVBox/TopRow" unique_id=288668669]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot9/SlotMargin/SlotVBox" unique_id=1541663430]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot9"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot9/SlotMargin/SlotVBox" unique_id=688131514]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot10" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1832097071]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot10" unique_id=279023979]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot10/SlotMargin" unique_id=1841853321]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot10/SlotMargin/SlotVBox" unique_id=1366219258]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot10/SlotMargin/SlotVBox/TopRow" unique_id=1118920149]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot10/SlotMargin/SlotVBox/TopRow" unique_id=1960580430]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot10/SlotMargin/SlotVBox" unique_id=2045782232]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot10"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot10/SlotMargin/SlotVBox" unique_id=1070715344]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot11" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=296217488]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot11" unique_id=1160231151]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot11/SlotMargin" unique_id=1459841721]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot11/SlotMargin/SlotVBox" unique_id=1856847306]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot11/SlotMargin/SlotVBox/TopRow" unique_id=237748641]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot11/SlotMargin/SlotVBox/TopRow" unique_id=876551600]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot11/SlotMargin/SlotVBox" unique_id=1801455104]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot11"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot11/SlotMargin/SlotVBox" unique_id=468106378]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot12" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1986512561]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot12" unique_id=1950750344]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot12/SlotMargin" unique_id=1823062435]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot12/SlotMargin/SlotVBox" unique_id=1554449638]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot12/SlotMargin/SlotVBox/TopRow" unique_id=490569503]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot12/SlotMargin/SlotVBox/TopRow" unique_id=1522952649]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot12/SlotMargin/SlotVBox" unique_id=2136527673]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot12"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot12/SlotMargin/SlotVBox" unique_id=530878584]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot13" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1482249306]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot13" unique_id=1821522285]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot13/SlotMargin" unique_id=556876525]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot13/SlotMargin/SlotVBox" unique_id=877684135]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot13/SlotMargin/SlotVBox/TopRow" unique_id=634530589]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot13/SlotMargin/SlotVBox/TopRow" unique_id=1457957608]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot13/SlotMargin/SlotVBox" unique_id=1191851974]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot13"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot13/SlotMargin/SlotVBox" unique_id=1029772833]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot14" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=93603053]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot14" unique_id=82914182]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot14/SlotMargin" unique_id=1203650593]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot14/SlotMargin/SlotVBox" unique_id=1589900203]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot14/SlotMargin/SlotVBox/TopRow" unique_id=1024368723]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot14/SlotMargin/SlotVBox/TopRow" unique_id=792373277]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot14/SlotMargin/SlotVBox" unique_id=92232265]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot14"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot14/SlotMargin/SlotVBox" unique_id=1605955923]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot15" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1318903028]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot15" unique_id=853465378]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot15/SlotMargin" unique_id=711152702]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot15/SlotMargin/SlotVBox" unique_id=1245047748]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot15/SlotMargin/SlotVBox/TopRow" unique_id=1121108251]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot15/SlotMargin/SlotVBox/TopRow" unique_id=309048271]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot15/SlotMargin/SlotVBox" unique_id=715078723]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot15"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot15/SlotMargin/SlotVBox" unique_id=1729858502]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot16" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=261946339]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot16" unique_id=1836936541]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot16/SlotMargin" unique_id=951268227]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot16/SlotMargin/SlotVBox" unique_id=476539932]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot16/SlotMargin/SlotVBox/TopRow" unique_id=577379338]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot16/SlotMargin/SlotVBox/TopRow" unique_id=1509143246]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot16/SlotMargin/SlotVBox" unique_id=1373343892]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot16"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot16/SlotMargin/SlotVBox" unique_id=951097960]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot17" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1352150861]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot17" unique_id=646722152]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot17/SlotMargin" unique_id=169974149]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot17/SlotMargin/SlotVBox" unique_id=691323126]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot17/SlotMargin/SlotVBox/TopRow" unique_id=431592569]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot17/SlotMargin/SlotVBox/TopRow" unique_id=1616121540]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot17/SlotMargin/SlotVBox" unique_id=1713433080]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot17"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot17/SlotMargin/SlotVBox" unique_id=1380870053]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot18" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1197657748]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot18" unique_id=1336285712]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot18/SlotMargin" unique_id=774814412]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot18/SlotMargin/SlotVBox" unique_id=1334213397]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot18/SlotMargin/SlotVBox/TopRow" unique_id=304174877]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot18/SlotMargin/SlotVBox/TopRow" unique_id=2041832107]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot18/SlotMargin/SlotVBox" unique_id=266235985]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot18"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot18/SlotMargin/SlotVBox" unique_id=2027220238]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot19" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=711035142]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot19" unique_id=1103244875]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot19/SlotMargin" unique_id=1027116675]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot19/SlotMargin/SlotVBox" unique_id=180455765]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot19/SlotMargin/SlotVBox/TopRow" unique_id=2140108920]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot19/SlotMargin/SlotVBox/TopRow" unique_id=1190574605]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot19/SlotMargin/SlotVBox" unique_id=1912310753]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot19"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot19/SlotMargin/SlotVBox" unique_id=737769924]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot20" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1604973418]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot20" unique_id=1015517133]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot20/SlotMargin" unique_id=1290919072]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot20/SlotMargin/SlotVBox" unique_id=1795730880]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot20/SlotMargin/SlotVBox/TopRow" unique_id=1347854915]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot20/SlotMargin/SlotVBox/TopRow" unique_id=1788567899]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot20/SlotMargin/SlotVBox" unique_id=1004934527]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot20"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot20/SlotMargin/SlotVBox" unique_id=1201945107]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot21" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1194549954]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot21" unique_id=1261987020]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot21/SlotMargin" unique_id=745380933]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot21/SlotMargin/SlotVBox" unique_id=1993471373]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot21/SlotMargin/SlotVBox/TopRow" unique_id=69874030]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot21/SlotMargin/SlotVBox/TopRow" unique_id=2043100876]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot21/SlotMargin/SlotVBox" unique_id=223566496]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot21"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot21/SlotMargin/SlotVBox" unique_id=1262858339]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot22" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=163673067]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot22" unique_id=363906768]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot22/SlotMargin" unique_id=1843754130]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot22/SlotMargin/SlotVBox" unique_id=1036954183]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot22/SlotMargin/SlotVBox/TopRow" unique_id=307232239]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot22/SlotMargin/SlotVBox/TopRow" unique_id=1067636488]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot22/SlotMargin/SlotVBox" unique_id=970081073]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot22"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot22/SlotMargin/SlotVBox" unique_id=1214824969]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot23" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1405974151]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot23" unique_id=1511676857]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot23/SlotMargin" unique_id=1683544868]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot23/SlotMargin/SlotVBox" unique_id=596772679]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot23/SlotMargin/SlotVBox/TopRow" unique_id=633543345]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot23/SlotMargin/SlotVBox/TopRow" unique_id=77955978]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot23/SlotMargin/SlotVBox" unique_id=1566436300]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot23"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot23/SlotMargin/SlotVBox" unique_id=1550635244]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot24" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1354751173]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot24" unique_id=1848366137]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot24/SlotMargin" unique_id=107561662]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot24/SlotMargin/SlotVBox" unique_id=563643797]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot24/SlotMargin/SlotVBox/TopRow" unique_id=393031504]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot24/SlotMargin/SlotVBox/TopRow" unique_id=1765929346]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot24/SlotMargin/SlotVBox" unique_id=1045596446]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot24"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot24/SlotMargin/SlotVBox" unique_id=96902407]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot25" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1483375771]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot25" unique_id=273203098]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot25/SlotMargin" unique_id=933880597]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot25/SlotMargin/SlotVBox" unique_id=1254913213]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot25/SlotMargin/SlotVBox/TopRow" unique_id=1876101567]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot25/SlotMargin/SlotVBox/TopRow" unique_id=264871287]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot25/SlotMargin/SlotVBox" unique_id=1678279916]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot25"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot25/SlotMargin/SlotVBox" unique_id=2141213716]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot26" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=15057879]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot26" unique_id=2060460699]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot26/SlotMargin" unique_id=443101140]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot26/SlotMargin/SlotVBox" unique_id=1114179208]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot26/SlotMargin/SlotVBox/TopRow" unique_id=992617940]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot26/SlotMargin/SlotVBox/TopRow" unique_id=880118991]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot26/SlotMargin/SlotVBox" unique_id=945518771]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot26"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot26/SlotMargin/SlotVBox" unique_id=2005641181]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot27" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=1588980217]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot27" unique_id=206561627]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot27/SlotMargin" unique_id=1012416630]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot27/SlotMargin/SlotVBox" unique_id=1567192810]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot27/SlotMargin/SlotVBox/TopRow" unique_id=61361289]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot27/SlotMargin/SlotVBox/TopRow" unique_id=1194362337]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot27/SlotMargin/SlotVBox" unique_id=1765073147]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot27"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot27/SlotMargin/SlotVBox" unique_id=860703519]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot28" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=942486629]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot28" unique_id=1309239993]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot28/SlotMargin" unique_id=390869016]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot28/SlotMargin/SlotVBox" unique_id=811238742]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot28/SlotMargin/SlotVBox/TopRow" unique_id=1486015077]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot28/SlotMargin/SlotVBox/TopRow" unique_id=647228301]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot28/SlotMargin/SlotVBox" unique_id=214300212]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot28"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot28/SlotMargin/SlotVBox" unique_id=1627255536]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="Slot29" type="Button" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid" unique_id=2062072792]
+custom_minimum_size = Vector2(72, 64)
+clip_contents = true
+layout_mode = 2
+
+[node name="SlotMargin" type="MarginContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot29" unique_id=1445828385]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotVBox" type="VBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot29/SlotMargin" unique_id=1831894321]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 1
+
+[node name="TopRow" type="HBoxContainer" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot29/SlotMargin/SlotVBox" unique_id=1790778948]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ColorSwatch" type="ColorRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot29/SlotMargin/SlotVBox/TopRow" unique_id=498289885]
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.18, 0.2, 0.24, 0.65)
+
+[node name="IconRect" type="TextureRect" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot29/SlotMargin/SlotVBox/TopRow" unique_id=17524029]
+visible = false
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ShortLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot29/SlotMargin/SlotVBox" unique_id=2071453121]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Slot29"
+horizontal_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="CountLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/BodyHBox/BagScroll/BagVBox/BagGrid/Slot29/SlotMargin/SlotVBox" unique_id=22935248]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
+
+[node name="FeedbackLabel" type="Label" parent="InventoryWindow/WindowMargin/MainPanel/ContentMargin/MainVBox" unique_id=1449810797]
+unique_name_in_owner = true
+modulate = Color(0.98, 0.86, 0.45, 1)
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14

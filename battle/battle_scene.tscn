@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dj5en03w4auj0"]
+
+[ext_resource type="Script" uid="uid://r05ewen546wp" path="res://battle/battle_manager.gd" id="1_04fg8"]
+[ext_resource type="PackedScene" path="res://battle/battle_arena.tscn" id="2_n6te2"]
+
+[node name="BattleScene" type="Node" unique_id=808714565]
+script = ExtResource("1_04fg8")
+
+[node name="BattleArena" parent="." unique_id=366114104 instance=ExtResource("2_n6te2")]

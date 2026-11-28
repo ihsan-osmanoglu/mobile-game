@@ -1,0 +1,808 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/combat_action_bar.gd" id="1_dhq6c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ioyvj"]
+bg_color = Color(0.08, 0.1, 0.14, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.42, 0.56, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dhq6c"]
+bg_color = Color(0.08, 0.09, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.68, 0.72, 0.78, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y4d52"]
+bg_color = Color(0.88, 0.18, 0.22, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jku7u"]
+bg_color = Color(0.08, 0.09, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.68, 0.72, 0.78, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lmcmb"]
+bg_color = Color(0.18, 0.56, 0.98, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hiula"]
+bg_color = Color(0.06, 0.08, 0.12, 0.72)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.4, 0.54, 0.65)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oadtn"]
+bg_color = Color(0.15, 0.09, 0.11, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.76, 0.3, 0.28, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpfk7"]
+bg_color = Color(0.08, 0.11, 0.17, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.34, 0.54, 0.86, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pjf6d"]
+bg_color = Color(0.08, 0.14, 0.12, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.28, 0.7, 0.5, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nc1bm"]
+bg_color = Color(0.1, 0.12, 0.17, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.58, 0.66, 0.8, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="CombatActionBar" type="Control" unique_id=1208464471]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("1_dhq6c")
+
+[node name="TopHudPanel" type="PanelContainer" parent="." unique_id=810298470]
+layout_mode = 0
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 76.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ioyvj")
+
+[node name="TopMargin" type="MarginContainer" parent="TopHudPanel" unique_id=497556404]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="TopHBox" type="HBoxContainer" parent="TopHudPanel/TopMargin" unique_id=1134038302]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="HpRow" type="HBoxContainer" parent="TopHudPanel/TopMargin/TopHBox" unique_id=2127166285]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PlayerHpLabel" type="Label" parent="TopHudPanel/TopMargin/TopHBox/HpRow" unique_id=1737051944]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 26)
+layout_mode = 2
+text = "HP: 200 / 200"
+vertical_alignment = 1
+
+[node name="PlayerHpBar" type="ProgressBar" parent="TopHudPanel/TopMargin/TopHBox/HpRow" unique_id=994852103]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_dhq6c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_y4d52")
+max_value = 200.0
+value = 200.0
+show_percentage = false
+
+[node name="ManaRow" type="HBoxContainer" parent="TopHudPanel/TopMargin/TopHBox" unique_id=508779944]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PlayerManaLabel" type="Label" parent="TopHudPanel/TopMargin/TopHBox/ManaRow" unique_id=257819397]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 26)
+layout_mode = 2
+text = "MP: 100 / 100"
+vertical_alignment = 1
+
+[node name="PlayerManaBar" type="ProgressBar" parent="TopHudPanel/TopMargin/TopHBox/ManaRow" unique_id=953341513]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_jku7u")
+theme_override_styles/fill = SubResource("StyleBoxFlat_lmcmb")
+value = 100.0
+show_percentage = false
+
+[node name="StatusVBox" type="VBoxContainer" parent="TopHudPanel/TopMargin/TopHBox" unique_id=1707269043]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="TurnRoundLabel" type="Label" parent="TopHudPanel/TopMargin/TopHBox/StatusVBox" unique_id=1770886998]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Tur 1 — Senin Sıran"
+horizontal_alignment = 2
+
+[node name="TargetIndicatorLabel" type="Label" parent="TopHudPanel/TopMargin/TopHBox/StatusVBox" unique_id=530516286]
+unique_name_in_owner = true
+modulate = Color(1, 0.9, 0.58, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Hedef: —"
+horizontal_alignment = 2
+
+[node name="NotificationBanner" type="PanelContainer" parent="." unique_id=379967340]
+layout_mode = 0
+anchor_left = 0.2
+anchor_right = 0.8
+offset_top = 82.0
+offset_bottom = 130.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hiula")
+
+[node name="BannerMargin" type="MarginContainer" parent="NotificationBanner" unique_id=1550583547]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 4
+
+[node name="RecentLogLabel" type="Label" parent="NotificationBanner/BannerMargin" unique_id=1962587373]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="BottomActionContainer" type="HBoxContainer" parent="." unique_id=1078084507]
+layout_mode = 0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -146.0
+offset_right = -12.0
+offset_bottom = -10.0
+grow_vertical = 0
+mouse_filter = 0
+theme_override_constants/separation = 10
+
+[node name="LeftCombatPanel" type="PanelContainer" parent="BottomActionContainer" unique_id=748076432]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oadtn")
+
+[node name="LeftMargin" type="MarginContainer" parent="BottomActionContainer/LeftCombatPanel" unique_id=240511912]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="LeftVBox" type="VBoxContainer" parent="BottomActionContainer/LeftCombatPanel/LeftMargin" unique_id=1421967936]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BasicAttackButton" type="Button" parent="BottomActionContainer/LeftCombatPanel/LeftMargin/LeftVBox" unique_id=2081226246]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 56)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+text = "Düz Vuruş
+0 MP"
+
+[node name="BlockButton" type="Button" parent="BottomActionContainer/LeftCombatPanel/LeftMargin/LeftVBox" unique_id=594831308]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 56)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 13
+text = "Blok
+0 MP"
+
+[node name="CenterSkillPanel" type="PanelContainer" parent="BottomActionContainer" unique_id=1918438672]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_gpfk7")
+
+[node name="CenterMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel" unique_id=277638767]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SkillGrid" type="GridContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin" unique_id=1484591227]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 5
+
+[node name="Skill0" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=2070272750]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill0" unique_id=518528567]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill0/SlotMargin" unique_id=44890657]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill0/SlotMargin/SlotHBox" unique_id=1470198724]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill0/SlotMargin/SlotHBox" unique_id=434108138]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill1" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=1656257927]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill1" unique_id=1151254090]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill1/SlotMargin" unique_id=568195684]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill1/SlotMargin/SlotHBox" unique_id=990902662]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill1/SlotMargin/SlotHBox" unique_id=321162204]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill2" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=1843552333]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill2" unique_id=10957234]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill2/SlotMargin" unique_id=226149899]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill2/SlotMargin/SlotHBox" unique_id=1720882914]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill2/SlotMargin/SlotHBox" unique_id=540686333]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill3" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=1189762190]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill3" unique_id=523688305]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill3/SlotMargin" unique_id=1342048199]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill3/SlotMargin/SlotHBox" unique_id=1125053483]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill3/SlotMargin/SlotHBox" unique_id=1747012343]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill4" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=226841047]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill4" unique_id=1624944820]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill4/SlotMargin" unique_id=1110807229]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill4/SlotMargin/SlotHBox" unique_id=391489049]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill4/SlotMargin/SlotHBox" unique_id=509369941]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill5" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=257061025]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill5" unique_id=232442566]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill5/SlotMargin" unique_id=1470758250]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill5/SlotMargin/SlotHBox" unique_id=1879759322]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill5/SlotMargin/SlotHBox" unique_id=1121808511]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill6" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=757036344]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill6" unique_id=1569602396]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill6/SlotMargin" unique_id=805925942]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill6/SlotMargin/SlotHBox" unique_id=1441747270]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill6/SlotMargin/SlotHBox" unique_id=1443160450]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill7" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=395707477]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill7" unique_id=1178903430]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill7/SlotMargin" unique_id=1422055499]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill7/SlotMargin/SlotHBox" unique_id=1540780986]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill7/SlotMargin/SlotHBox" unique_id=26535049]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill8" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=1026090475]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill8" unique_id=1538193509]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill8/SlotMargin" unique_id=281644107]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill8/SlotMargin/SlotHBox" unique_id=142753366]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill8/SlotMargin/SlotHBox" unique_id=862702575]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Skill9" type="Button" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid" unique_id=131413855]
+custom_minimum_size = Vector2(92, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+disabled = true
+clip_text = true
+
+[node name="SlotMargin" type="MarginContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill9" unique_id=1983361648]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotHBox" type="HBoxContainer" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill9/SlotMargin" unique_id=1952678825]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="IconBadge" type="ColorRect" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill9/SlotMargin/SlotHBox" unique_id=328779276]
+custom_minimum_size = Vector2(8, 32)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0.24, 0.27, 0.34, 0.6)
+
+[node name="SkillLabel" type="Label" parent="BottomActionContainer/CenterSkillPanel/CenterMargin/SkillGrid/Skill9/SlotMargin/SlotHBox" unique_id=737935253]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+text = "Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="RightPotionPanel" type="PanelContainer" parent="BottomActionContainer" unique_id=1243333484]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pjf6d")
+
+[node name="RightMargin" type="MarginContainer" parent="BottomActionContainer/RightPotionPanel" unique_id=1509991698]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RightVBox" type="VBoxContainer" parent="BottomActionContainer/RightPotionPanel/RightMargin" unique_id=200383057]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HpPotionButton" type="Button" parent="BottomActionContainer/RightPotionPanel/RightMargin/RightVBox" unique_id=410880490]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 56)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+disabled = true
+text = "Can İksiri
+x0"
+
+[node name="ManaPotionButton" type="Button" parent="BottomActionContainer/RightPotionPanel/RightMargin/RightVBox" unique_id=1618960891]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 56)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 12
+disabled = true
+text = "Mana İksiri
+x0"
+
+[node name="ResultOverlay" type="Control" parent="." unique_id=729075468]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ResultDimmer" type="ColorRect" parent="ResultOverlay" unique_id=495880053]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.03, 0.04, 0.07, 0.72)
+
+[node name="ResultCenter" type="CenterContainer" parent="ResultOverlay" unique_id=1637186050]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 0
+
+[node name="ResultPanel" type="PanelContainer" parent="ResultOverlay/ResultCenter" unique_id=941229794]
+custom_minimum_size = Vector2(440, 230)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nc1bm")
+
+[node name="ResultMargin" type="MarginContainer" parent="ResultOverlay/ResultCenter/ResultPanel" unique_id=136515646]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="ResultVBox" type="VBoxContainer" parent="ResultOverlay/ResultCenter/ResultPanel/ResultMargin" unique_id=2016533399]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="ResultTitleLabel" type="Label" parent="ResultOverlay/ResultCenter/ResultPanel/ResultMargin/ResultVBox" unique_id=515153237]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "ZAFER!"
+horizontal_alignment = 1
+
+[node name="ResultSummaryLabel" type="Label" parent="ResultOverlay/ResultCenter/ResultPanel/ResultMargin/ResultVBox" unique_id=323515056]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinueButton" type="Button" parent="ResultOverlay/ResultCenter/ResultPanel/ResultMargin/ResultVBox" unique_id=1610192583]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 16
+text = "Devam Et"

@@ -52,7 +52,7 @@ Keep game rules decoupled from Godot UI and Scene nodes so logic can later migra
   - On player defeat (`HP <= 0`), respawn at **City Square** with zero XP or item loss.
 
 ## 7. Scene Generation & Guardrails
-- Do not hand-write complex `.tscn` files with fragile internal UIDs unless trivial; instead, provide exact node hierarchy + scripts or lightweight setup helpers.
+- Do not hand-write `.tscn` text files manually; instead, generate scenes programmatically via a temporary `PackedScene` setup script executed through Godot CLI (`godot --headless --script ...`) and verify with `godot --headless --check-only` before removing the temporary script.
 - Always validate edge cases before finishing code: full inventory overflow, stack splitting/merging, two-handed weapon conflicts, and blacksmith upgrade failure/item destruction.
 
 ## 8. Mobile Touch & Viewport Standards

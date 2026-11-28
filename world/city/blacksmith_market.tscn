@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/zone_portal.gd" id="1_8asc3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0s26f"]
+size = Vector2(140, 70)
+
+[node name="BlacksmithMarket" type="Node2D" unique_id=1657111789]
+
+[node name="Ground" type="Polygon2D" parent="." unique_id=2959453]
+color = Color(0.25, 0.19, 0.16, 1)
+polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
+
+[node name="ZoneTitle" type="Label" parent="." unique_id=852814572]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 24.0
+offset_bottom = 20.0
+text = "Demirci ve Pazar Sokağı"
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1535657799]
+
+[node name="DefaultSpawn" type="Marker2D" parent="SpawnPoints" unique_id=944472038]
+position = Vector2(640, 360)
+
+[node name="FromCitySquare" type="Marker2D" parent="SpawnPoints" unique_id=546567694]
+position = Vector2(640, 530)
+
+[node name="Portals" type="Node2D" parent="." unique_id=335448786]
+
+[node name="ToCitySquare" type="Area2D" parent="Portals" unique_id=384461431]
+position = Vector2(640, 650)
+script = ExtResource("1_8asc3")
+target_scene_path = "res://world/city/city_square.tscn"
+target_spawn_point = "FromBlacksmith"
+portal_label = "Şehir Meydanı"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToCitySquare" unique_id=65005838]
+shape = SubResource("RectangleShape2D_0s26f")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToCitySquare" unique_id=1107727664]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-70, -35, 70, -35, 70, 35, -70, 35)
+
+[node name="Label" type="Label" parent="Portals/ToCitySquare" unique_id=1607548766]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Şehir Meydanı"

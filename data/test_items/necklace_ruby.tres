@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_7xqeq"]
+
+[sub_resource type="Gradient" id="Gradient_tjg76"]
+colors = PackedColorArray(0.92, 0.68, 0.18, 1, 0.92, 0.68, 0.18, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6fh33"]
+gradient = SubResource("Gradient_tjg76")
+width = 16
+height = 16
+
+[resource]
+script = ExtResource("1_7xqeq")
+id = "necklace_ruby"
+display_name = "Yakut Kolye"
+item_type = 3
+bonus_int = 4
+icon_texture = SubResource("GradientTexture2D_6fh33")
+equip_texture = SubResource("GradientTexture2D_6fh33")

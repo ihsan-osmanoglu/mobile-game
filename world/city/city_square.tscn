@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bia5tlwtqlk70"]
+
+[ext_resource type="Script" uid="uid://dpikut51iqjwf" path="res://world/zone_portal.gd" id="1_36wc5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jjufa"]
+size = Vector2(140, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mq8bi"]
+size = Vector2(140, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fqf1u"]
+size = Vector2(70, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_puayg"]
+size = Vector2(70, 140)
+
+[node name="CitySquare" type="Node2D" unique_id=2146197425]
+
+[node name="Ground" type="Polygon2D" parent="." unique_id=2056724768]
+color = Color(0.18, 0.24, 0.2, 1)
+polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
+
+[node name="ZoneTitle" type="Label" parent="." unique_id=1082681847]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 24.0
+offset_bottom = 20.0
+text = "Şehir Meydanı"
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1015068323]
+
+[node name="DefaultSpawn" type="Marker2D" parent="SpawnPoints" unique_id=1737361895]
+position = Vector2(640, 360)
+
+[node name="FromBlacksmith" type="Marker2D" parent="SpawnPoints" unique_id=674047155]
+position = Vector2(640, 190)
+
+[node name="FromTraining" type="Marker2D" parent="SpawnPoints" unique_id=354968705]
+position = Vector2(640, 530)
+
+[node name="FromWestGate" type="Marker2D" parent="SpawnPoints" unique_id=167300575]
+position = Vector2(200, 360)
+
+[node name="FromEastGate" type="Marker2D" parent="SpawnPoints" unique_id=1903381506]
+position = Vector2(1080, 360)
+
+[node name="Portals" type="Node2D" parent="." unique_id=2112548433]
+
+[node name="ToBlacksmithMarket" type="Area2D" parent="Portals" unique_id=1614035843]
+position = Vector2(640, 70)
+script = ExtResource("1_36wc5")
+target_scene_path = "res://world/city/blacksmith_market.tscn"
+target_spawn_point = "FromCitySquare"
+portal_label = "Demirci ve Pazar Sokağı"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToBlacksmithMarket" unique_id=1111734261]
+shape = SubResource("RectangleShape2D_jjufa")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToBlacksmithMarket" unique_id=1459987758]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-70, -35, 70, -35, 70, 35, -70, 35)
+
+[node name="Label" type="Label" parent="Portals/ToBlacksmithMarket" unique_id=384366793]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Demirci ve Pazar Sokağı"
+
+[node name="ToTrainingGrounds" type="Area2D" parent="Portals" unique_id=190624133]
+position = Vector2(640, 650)
+script = ExtResource("1_36wc5")
+target_scene_path = "res://world/city/training_grounds.tscn"
+target_spawn_point = "FromCitySquare"
+portal_label = "Eğitim Alanı"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToTrainingGrounds" unique_id=1647036917]
+shape = SubResource("RectangleShape2D_mq8bi")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToTrainingGrounds" unique_id=1703865915]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-70, -35, 70, -35, 70, 35, -70, 35)
+
+[node name="Label" type="Label" parent="Portals/ToTrainingGrounds" unique_id=430294985]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Eğitim Alanı"
+
+[node name="ToWestGate" type="Area2D" parent="Portals" unique_id=354686239]
+position = Vector2(70, 360)
+script = ExtResource("1_36wc5")
+target_scene_path = "res://world/city/west_gate.tscn"
+target_spawn_point = "FromCitySquare"
+portal_label = "Batı Kapısı"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToWestGate" unique_id=2000410279]
+shape = SubResource("RectangleShape2D_fqf1u")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToWestGate" unique_id=276114039]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-35, -70, 35, -70, 35, 70, -35, 70)
+
+[node name="Label" type="Label" parent="Portals/ToWestGate" unique_id=739926298]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Batı Kapısı"
+
+[node name="ToEastGate" type="Area2D" parent="Portals" unique_id=609854152]
+position = Vector2(1210, 360)
+script = ExtResource("1_36wc5")
+target_scene_path = "res://world/city/east_gate.tscn"
+target_spawn_point = "FromCitySquare"
+portal_label = "Doğu Kapısı"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToEastGate" unique_id=1562099867]
+shape = SubResource("RectangleShape2D_puayg")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToEastGate" unique_id=23269919]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-35, -70, 35, -70, 35, 70, -35, 70)
+
+[node name="Label" type="Label" parent="Portals/ToEastGate" unique_id=375715534]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Doğu Kapısı"

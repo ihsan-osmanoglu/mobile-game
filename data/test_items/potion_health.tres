@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_ob11k"]
+
+[sub_resource type="Gradient" id="Gradient_qndbr"]
+colors = PackedColorArray(0.18, 0.78, 0.36, 1, 0.18, 0.78, 0.36, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_87fkb"]
+gradient = SubResource("Gradient_qndbr")
+width = 16
+height = 16
+
+[resource]
+script = ExtResource("1_ob11k")
+id = "potion_health"
+display_name = "Can İksiri"
+item_type = 5
+heal_hp = 50
+icon_texture = SubResource("GradientTexture2D_87fkb")
+equip_texture = SubResource("GradientTexture2D_87fkb")

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_28236"]
+
+[sub_resource type="Gradient" id="Gradient_5qlui"]
+colors = PackedColorArray(0.76, 0.15, 0.2, 1, 0.76, 0.15, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5paxc"]
+gradient = SubResource("Gradient_5qlui")
+width = 18
+height = 44
+
+[resource]
+script = ExtResource("1_28236")
+id = "axe_2h_war"
+display_name = "Savaş Baltası"
+item_type = 2
+size_class = 2
+bonus_str = 12
+base_attack = 24
+icon_texture = SubResource("GradientTexture2D_5paxc")
+equip_texture = SubResource("GradientTexture2D_5paxc")

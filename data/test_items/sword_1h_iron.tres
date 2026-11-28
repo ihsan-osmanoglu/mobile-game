@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_5ieu1"]
+
+[sub_resource type="Gradient" id="Gradient_slpt1"]
+colors = PackedColorArray(0.78, 0.82, 0.88, 1, 0.78, 0.82, 0.88, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_01eqs"]
+gradient = SubResource("Gradient_slpt1")
+width = 10
+height = 34
+
+[resource]
+script = ExtResource("1_5ieu1")
+id = "sword_1h_iron"
+display_name = "Demir Kılıç"
+item_type = 1
+size_class = 1
+bonus_str = 6
+base_attack = 12
+icon_texture = SubResource("GradientTexture2D_01eqs")
+equip_texture = SubResource("GradientTexture2D_01eqs")

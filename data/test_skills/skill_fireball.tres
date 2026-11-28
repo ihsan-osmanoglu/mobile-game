@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_sxjh4"]
+
+[resource]
+script = ExtResource("1_sxjh4")
+id = "fireball"
+display_name = "Ateş Topu"
+description = "Tek hedefe yüksek büyü hasarı veren ateş topu fırlatır."
+mana_cost = 15
+damage_type = 1
+power_multiplier = 1.7
+flat_bonus_damage = 6
