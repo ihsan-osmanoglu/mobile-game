@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_r6t6w"]
+
+[resource]
+script = ExtResource("1_r6t6w")
+id = "koruyucu_04_isik_muhru"
+display_name = "Işık Mührü"
+description = "Yoğunlaştırılmış kutsal enerjiyi tek hedefte patlatır."
+mana_cost = 21
+damage_type = 1
+power_multiplier = 1.85
+flat_bonus_damage = 19
+required_level = 25
+branch_name = "Koruyucu"
+prerequisite_ids = Array[String](["koruyucu_03_sarsinti_dalgasi"])

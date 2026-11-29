@@ -11,3 +11,4 @@ mana_cost = 15
 damage_type = 1
 power_multiplier = 1.7
 flat_bonus_damage = 6
+branch_name = "Büyücü"

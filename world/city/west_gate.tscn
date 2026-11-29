@@ -5,6 +5,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ge6x5"]
 size = Vector2(70, 140)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_02f4a"]
+size = Vector2(70, 140)
+
 [node name="WestGate" type="Node2D" unique_id=1477799635]
 
 [node name="Ground" type="Polygon2D" parent="." unique_id=463103151]
@@ -13,9 +16,9 @@ polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
 
 [node name="ZoneTitle" type="Label" parent="." unique_id=941968827]
 offset_left = 24.0
-offset_top = 20.0
-offset_right = 24.0
-offset_bottom = 20.0
+offset_top = 674.0
+offset_right = 520.0
+offset_bottom = 702.0
 text = "Batı Kapısı"
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=739980076]
@@ -25,6 +28,9 @@ position = Vector2(640, 360)
 
 [node name="FromCitySquare" type="Marker2D" parent="SpawnPoints" unique_id=1739445928]
 position = Vector2(1080, 360)
+
+[node name="FromHuntingZone" type="Marker2D" parent="SpawnPoints" unique_id=1056424043]
+position = Vector2(240, 360)
 
 [node name="Portals" type="Node2D" parent="." unique_id=1646746324]
 
@@ -48,3 +54,24 @@ offset_top = -12.0
 offset_right = -60.0
 offset_bottom = -12.0
 text = "Şehir Meydanı"
+
+[node name="ToHuntingZone" type="Area2D" parent="Portals" unique_id=653623222]
+position = Vector2(70, 360)
+script = ExtResource("1_02f4a")
+target_scene_path = "res://world/hunting_zones/zone_1_15.tscn"
+target_spawn_point = "FromWestGate"
+portal_label = "Avlanma Bölgesi (Lv.1–15)"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToHuntingZone" unique_id=1369792016]
+shape = SubResource("RectangleShape2D_02f4a")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToHuntingZone" unique_id=798276964]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-35, -70, 35, -70, 35, 70, -35, 70)
+
+[node name="Label" type="Label" parent="Portals/ToHuntingZone" unique_id=717127304]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Avlanma Bölgesi (Lv.1–15)"

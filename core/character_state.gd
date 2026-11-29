@@ -4,9 +4,16 @@ extends RefCounted
 ## accessory limits (5 necklaces, 10 rings), inventory, and serialization.
 
 const MAX_LEVEL: int = 80
+const STAT_POINTS_PER_LEVEL: int = 4
+const SKILL_POINTS_PER_LEVEL: int = 1
 const MAX_NECKLACES: int = 5
 const MAX_RINGS: int = 10
 const MAX_ACTIVE_SKILLS: int = 10
+const STARTER_SKILL_IDS: Array[String] = [
+	"power_strike",
+	"fireball",
+	"whirlwind",
+]
 const ARMOR_SLOT_KEYS: Array[String] = [
 	"Helmet",
 	"Chest",
@@ -22,7 +29,8 @@ const WEAPON_SLOT_KEYS: Array[String] = ["HandR", "HandL"]
 var character_name: String = ""
 var class_id: String = ""
 var level: int = 1
-var xp: int = 0
+var current_xp: int = 0
+var max_xp: int = 100
 var gold: int = 0
 
 var base_str: int = 10
@@ -36,14 +44,28 @@ var allocated_vit: int = 0
 var allocated_def: int = 0
 
 var unspent_stat_points: int = 0
+var unspent_skill_points: int = 0
 var current_hp: int = 200
 var current_mana: int = 100
+
+var max_hp: int = 200
+var max_mp: int = 100
+var physical_attack: int = 20
+var magic_attack: int = 20
+var physical_defense: int = 10
+var magic_defense: int = 10
 
 var armor_slots: Dictionary = {}
 var weapon_slots: Dictionary = {}
 var necklaces: Array[ItemInstance] = []
 var rings: Array[ItemInstance] = []
-var active_skills: Array[SkillData] = []
+var unlocked_skills: Array[String] = []
+var equipped_active_skills: Array[SkillData] = []
+var active_skills: Array[SkillData]:
+	get:
+		return equipped_active_skills
+	set(value):
+		set_active_skills(value)
 var inventory: InventoryData = InventoryData.new(30)
 
 
@@ -52,6 +74,10 @@ func _init() -> void:
 		armor_slots[key] = null
 	for hand: String in WEAPON_SLOT_KEYS:
 		weapon_slots[hand] = null
+	for sid: String in STARTER_SKILL_IDS:
+		if not (sid in unlocked_skills):
+			unlocked_skills.append(sid)
+	recalculate_derived_stats(false)
 
 
 ## Initializes class identity and starting base stats/resources from a template.
@@ -67,6 +93,78 @@ func apply_class_data(class_data: CharacterClassData) -> void:
 	base_def = class_data.base_def
 	current_hp = class_data.base_hp
 	current_mana = class_data.base_mana
+	recalculate_derived_stats(false)
+
+
+## Recomputes cached derived combat stats from current base, allocated, and equipped values.
+## When `adjust_current_resources` is true, increases current HP/MP by any positive max delta.
+func recalculate_derived_stats(adjust_current_resources: bool = false) -> void:
+	var prev_max_hp: int = max_hp
+	var prev_max_mp: int = max_mp
+	max_hp = BattleCalculator.get_player_max_hp(self)
+	max_mp = BattleCalculator.get_player_max_mana(self)
+	physical_attack = BattleCalculator.get_player_physical_attack(self)
+	magic_attack = BattleCalculator.get_player_magic_attack(self)
+	physical_defense = BattleCalculator.get_player_physical_defense(self)
+	magic_defense = BattleCalculator.get_player_magic_resistance(self)
+	if adjust_current_resources:
+		var gained_hp: int = max_hp - prev_max_hp
+		if gained_hp > 0:
+			current_hp += gained_hp
+		var gained_mp: int = max_mp - prev_max_mp
+		if gained_mp > 0:
+			current_mana += gained_mp
+	current_hp = clampi(current_hp, 0, max_hp)
+	current_mana = clampi(current_mana, 0, max_mp)
+
+
+## Returns the XP threshold required to advance from `lvl` to `lvl + 1`.
+static func calculate_max_xp_for_level(lvl: int) -> int:
+	return maxi(100, lvl * 100)
+
+
+## Adds XP, processes level-ups up to MAX_LEVEL, grants stat & skill points, and returns levels gained.
+func add_xp(amount: int) -> int:
+	if amount <= 0:
+		return 0
+	current_xp += amount
+	var levels_gained: int = 0
+	while level < MAX_LEVEL and current_xp >= max_xp:
+		current_xp -= max_xp
+		level += 1
+		unspent_stat_points += STAT_POINTS_PER_LEVEL
+		unspent_skill_points += SKILL_POINTS_PER_LEVEL
+		max_xp = calculate_max_xp_for_level(level)
+		levels_gained += 1
+	return levels_gained
+
+
+## Adds positive gold to the character's total.
+func add_gold(amount: int) -> void:
+	if amount <= 0:
+		return
+	gold += amount
+
+
+## Spends `amount` unspent stat points onto `stat_name` ("STR", "INT", "VIT", "DEF").
+func allocate_stat(stat_name: String, amount: int = 1) -> bool:
+	if amount <= 0 or unspent_stat_points < amount:
+		return false
+	var key: String = stat_name.strip_edges().to_lower()
+	match key:
+		"str":
+			allocated_str += amount
+		"int":
+			allocated_int += amount
+		"vit":
+			allocated_vit += amount
+		"def":
+			allocated_def += amount
+		_:
+			return false
+	unspent_stat_points -= amount
+	recalculate_derived_stats(true)
+	return true
 
 
 ## Equips 1 unit from `inventory.slots[slot_index]`, returning any replaced equipment
@@ -135,6 +233,7 @@ func equip_item(item: ItemInstance, preferred_hand: String = "HandR") -> Diction
 			if prev_armor != null:
 				unequipped.append(prev_armor)
 			armor_slots[slot_key] = unit
+			recalculate_derived_stats(false)
 			return {"ok": true, "unequipped": unequipped, "reason": ""}
 
 		ItemTemplate.ItemType.WEAPON_1H:
@@ -150,6 +249,7 @@ func equip_item(item: ItemInstance, preferred_hand: String = "HandR") -> Diction
 				if weapon_slots.get("HandL", null) == current_in_hand:
 					weapon_slots["HandL"] = null
 			weapon_slots[preferred_hand] = unit
+			recalculate_derived_stats(false)
 			return {"ok": true, "unequipped": unequipped, "reason": ""}
 
 		ItemTemplate.ItemType.WEAPON_2H:
@@ -165,6 +265,7 @@ func equip_item(item: ItemInstance, preferred_hand: String = "HandR") -> Diction
 				unequipped.append(left_item)
 			weapon_slots["HandR"] = unit
 			weapon_slots["HandL"] = unit
+			recalculate_derived_stats(false)
 			return {"ok": true, "unequipped": unequipped, "reason": ""}
 
 		ItemTemplate.ItemType.NECKLACE:
@@ -172,6 +273,7 @@ func equip_item(item: ItemInstance, preferred_hand: String = "HandR") -> Diction
 				return {"ok": false, "unequipped": empty_unequipped, "reason": "max_necklaces_reached"}
 			var unit: ItemInstance = _consume_one_unit(item)
 			necklaces.append(unit)
+			recalculate_derived_stats(false)
 			return {"ok": true, "unequipped": empty_unequipped, "reason": ""}
 
 		ItemTemplate.ItemType.RING:
@@ -179,6 +281,7 @@ func equip_item(item: ItemInstance, preferred_hand: String = "HandR") -> Diction
 				return {"ok": false, "unequipped": empty_unequipped, "reason": "max_rings_reached"}
 			var unit: ItemInstance = _consume_one_unit(item)
 			rings.append(unit)
+			recalculate_derived_stats(false)
 			return {"ok": true, "unequipped": empty_unequipped, "reason": ""}
 
 		_:
@@ -197,6 +300,7 @@ func unequip_armor(slot_key: String) -> bool:
 		return false
 	armor_slots[slot_key] = null
 	inventory.add_item(current)
+	recalculate_derived_stats(false)
 	return true
 
 
@@ -222,6 +326,7 @@ func unequip_weapon(hand: String) -> bool:
 		weapon_slots[hand] = null
 
 	inventory.add_item(current)
+	recalculate_derived_stats(false)
 	return true
 
 
@@ -237,6 +342,7 @@ func unequip_necklace(index: int) -> bool:
 		return false
 	necklaces.remove_at(index)
 	inventory.add_item(current)
+	recalculate_derived_stats(false)
 	return true
 
 
@@ -252,6 +358,7 @@ func unequip_ring(index: int) -> bool:
 		return false
 	rings.remove_at(index)
 	inventory.add_item(current)
+	recalculate_derived_stats(false)
 	return true
 
 
@@ -295,15 +402,101 @@ func get_total_stat(stat_key: String) -> int:
 	return total
 
 
+## Returns true if `skill_id` is present in `unlocked_skills`.
+func is_skill_unlocked(skill_id: String) -> bool:
+	if skill_id.is_empty():
+		return false
+	return skill_id in unlocked_skills
+
+
+## Returns true if `skill` can currently be unlocked (level, points, and prerequisites met).
+func can_unlock_skill(skill: SkillData) -> bool:
+	if skill == null or skill.id.is_empty():
+		return false
+	if is_skill_unlocked(skill.id):
+		return false
+	if unspent_skill_points <= 0:
+		return false
+	if level < skill.required_level:
+		return false
+	for req_id: String in skill.prerequisite_ids:
+		if not is_skill_unlocked(req_id):
+			return false
+	return true
+
+
+## Unlocks `skill` by spending 1 skill point if all requirements are satisfied.
+func unlock_skill(skill: SkillData) -> bool:
+	if not can_unlock_skill(skill):
+		return false
+	unspent_skill_points -= 1
+	unlocked_skills.append(skill.id)
+	return true
+
+
+## Returns true if a skill with `skill_id` is currently in `equipped_active_skills`.
+func is_skill_equipped(skill_id: String) -> bool:
+	if skill_id.is_empty():
+		return false
+	for skill: SkillData in equipped_active_skills:
+		if skill != null and skill.id == skill_id:
+			return true
+	return false
+
+
+## Equips an unlocked `skill` to the active loadout (appending or replacing `slot_index`).
+func equip_skill(skill: SkillData, slot_index: int = -1) -> bool:
+	if skill == null or skill.id.is_empty():
+		return false
+	if not is_skill_unlocked(skill.id):
+		return false
+	if is_skill_equipped(skill.id):
+		return false
+	if slot_index >= 0:
+		if slot_index >= MAX_ACTIVE_SKILLS:
+			return false
+		if slot_index < equipped_active_skills.size():
+			equipped_active_skills[slot_index] = skill
+			return true
+		if equipped_active_skills.size() >= MAX_ACTIVE_SKILLS:
+			return false
+		equipped_active_skills.append(skill)
+		return true
+	if equipped_active_skills.size() >= MAX_ACTIVE_SKILLS:
+		return false
+	equipped_active_skills.append(skill)
+	return true
+
+
+## Unequips the skill matching `skill_id` from `equipped_active_skills`.
+func unequip_skill(skill_id: String) -> bool:
+	if skill_id.is_empty():
+		return false
+	for i: int in range(equipped_active_skills.size()):
+		var skill: SkillData = equipped_active_skills[i]
+		if skill != null and skill.id == skill_id:
+			equipped_active_skills.remove_at(i)
+			return true
+	return false
+
+
+## Unequips the skill at `slot_index` from `equipped_active_skills`.
+func unequip_skill_at(slot_index: int) -> bool:
+	if slot_index < 0 or slot_index >= equipped_active_skills.size():
+		return false
+	equipped_active_skills.remove_at(slot_index)
+	return true
+
+
 ## Replaces equipped active combat skills, ignoring nulls and capping at MAX_ACTIVE_SKILLS.
 func set_active_skills(skills: Array[SkillData]) -> void:
-	active_skills.clear()
+	equipped_active_skills.clear()
 	for skill: SkillData in skills:
 		if skill == null:
 			continue
-		if active_skills.size() >= MAX_ACTIVE_SKILLS:
+		if equipped_active_skills.size() >= MAX_ACTIVE_SKILLS:
 			break
-		active_skills.append(skill)
+		equipped_active_skills.append(skill)
 
 
 ## Serializes the full character state into a JSON-safe Dictionary.
@@ -329,7 +522,7 @@ func to_dict() -> Dictionary:
 			serialized_rings.append(ring.to_dict())
 
 	var serialized_skill_ids: Array[String] = []
-	for skill: SkillData in active_skills:
+	for skill: SkillData in equipped_active_skills:
 		if skill != null and not skill.id.is_empty():
 			serialized_skill_ids.append(skill.id)
 
@@ -337,7 +530,8 @@ func to_dict() -> Dictionary:
 		"character_name": character_name,
 		"class_id": class_id,
 		"level": level,
-		"xp": xp,
+		"current_xp": current_xp,
+		"max_xp": max_xp,
 		"gold": gold,
 		"base_str": base_str,
 		"base_int": base_int,
@@ -348,12 +542,14 @@ func to_dict() -> Dictionary:
 		"allocated_vit": allocated_vit,
 		"allocated_def": allocated_def,
 		"unspent_stat_points": unspent_stat_points,
+		"unspent_skill_points": unspent_skill_points,
 		"current_hp": current_hp,
 		"current_mana": current_mana,
 		"armor_slots": serialized_armor,
 		"weapon_slots": serialized_weapons,
 		"necklaces": serialized_necklaces,
 		"rings": serialized_rings,
+		"unlocked_skills": unlocked_skills.duplicate(),
 		"active_skill_ids": serialized_skill_ids,
 		"inventory": inventory.to_dict(),
 	}
@@ -379,7 +575,15 @@ static func from_dict(
 		state.class_id = raw_class as String
 
 	state.level = clampi(_read_int(data, "level", 1), 1, MAX_LEVEL)
-	state.xp = maxi(0, _read_int(data, "xp", 0))
+	if data.has("current_xp"):
+		state.current_xp = maxi(0, _read_int(data, "current_xp", 0))
+	else:
+		state.current_xp = maxi(0, _read_int(data, "xp", 0))
+	var default_max_xp: int = calculate_max_xp_for_level(state.level)
+	if data.has("max_xp"):
+		state.max_xp = maxi(100, _read_int(data, "max_xp", default_max_xp))
+	else:
+		state.max_xp = default_max_xp
 	state.gold = maxi(0, _read_int(data, "gold", 0))
 
 	state.base_str = maxi(0, _read_int(data, "base_str", 10))
@@ -393,6 +597,7 @@ static func from_dict(
 	state.allocated_def = maxi(0, _read_int(data, "allocated_def", 0))
 
 	state.unspent_stat_points = maxi(0, _read_int(data, "unspent_stat_points", 0))
+	state.unspent_skill_points = maxi(0, _read_int(data, "unspent_skill_points", 0))
 	state.current_hp = maxi(0, _read_int(data, "current_hp", 200))
 	state.current_mana = maxi(0, _read_int(data, "current_mana", 100))
 
@@ -468,7 +673,16 @@ static func from_dict(
 	if raw_inventory is Dictionary:
 		state.inventory = InventoryData.from_dict(raw_inventory as Dictionary, template_resolver)
 
-	var raw_skill_ids: Variant = data.get("active_skill_ids", [])
+	var raw_unlocked: Variant = data.get("unlocked_skills", null)
+	if raw_unlocked is Array:
+		state.unlocked_skills.clear()
+		for entry: Variant in raw_unlocked as Array:
+			if entry is String:
+				var sid: String = (entry as String).strip_edges()
+				if not sid.is_empty() and not (sid in state.unlocked_skills):
+					state.unlocked_skills.append(sid)
+
+	var raw_skill_ids: Variant = data.get("active_skill_ids", data.get("equipped_active_skills", []))
 	if raw_skill_ids is Array and skill_resolver.is_valid():
 		var loaded_skills: Array[SkillData] = []
 		for entry: Variant in raw_skill_ids as Array:
@@ -480,9 +694,13 @@ static func from_dict(
 					continue
 				var resolved: Variant = skill_resolver.call(sid)
 				if resolved is SkillData:
-					loaded_skills.append(resolved as SkillData)
+					var skill_res: SkillData = resolved as SkillData
+					loaded_skills.append(skill_res)
+					if not data.has("unlocked_skills") and not skill_res.id.is_empty() and not state.is_skill_unlocked(skill_res.id):
+						state.unlocked_skills.append(skill_res.id)
 		state.set_active_skills(loaded_skills)
 
+	state.recalculate_derived_stats(false)
 	return state
 
 

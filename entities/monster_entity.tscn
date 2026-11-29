@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://entities/monster_entity.gd" id="1_d4h0e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7uo62"]
+radius = 20.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rbodo"]
+radius = 180.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iwcxv"]
+radius = 36.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_82wrh"]
+radius = 36.0
+
+[node name="MonsterEntity" type="CharacterBody2D" unique_id=1516244763]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_d4h0e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1157512219]
+shape = SubResource("CircleShape2D_7uo62")
+
+[node name="BodyVisual" type="Polygon2D" parent="." unique_id=1519453550]
+polygon = PackedVector2Array(-10, -20, 10, -20, 20, -10, 20, 10, 10, 20, -10, 20, -20, 10, -20, -10)
+
+[node name="AggroIndicator" type="Polygon2D" parent="." unique_id=934183947]
+position = Vector2(0, -34)
+polygon = PackedVector2Array(0, -7, 7, 0, 0, 7, -7, 0)
+
+[node name="InfoLabel" type="Label" parent="." unique_id=242942317]
+offset_left = -80.0
+offset_top = -62.0
+offset_right = 80.0
+offset_bottom = -40.0
+horizontal_alignment = 1
+
+[node name="AggroArea" type="Area2D" parent="." unique_id=1058277478]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AggroArea" unique_id=233411937]
+shape = SubResource("CircleShape2D_rbodo")
+
+[node name="ContactArea" type="Area2D" parent="." unique_id=1342330274]
+collision_layer = 0
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=1812458361]
+shape = SubResource("CircleShape2D_iwcxv")
+
+[node name="ClickArea" type="Area2D" parent="." unique_id=267940123]
+collision_layer = 4
+collision_mask = 0
+input_pickable = false
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClickArea" unique_id=1180955401]
+shape = SubResource("CircleShape2D_82wrh")

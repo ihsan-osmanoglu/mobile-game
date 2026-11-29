@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_wj4f0"]
+
+[resource]
+script = ExtResource("1_wj4f0")
+id = "koruyucu_03_sarsinti_dalgasi"
+display_name = "Sarsıntı Dalgası"
+description = "Yere vurarak oluşan şok dalgasıyla tüm düşmanlara fiziksel hasar verir."
+mana_cost = 16
+target_type = 1
+power_multiplier = 1.2
+flat_bonus_damage = 11
+required_level = 12
+branch_name = "Koruyucu"
+prerequisite_ids = Array[String](["koruyucu_02_kutsal_isik"])

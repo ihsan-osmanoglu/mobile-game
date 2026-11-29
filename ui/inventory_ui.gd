@@ -114,6 +114,7 @@ func _bind_slot_buttons() -> void:
 		for key: String in CharacterState.ARMOR_SLOT_KEYS:
 			var btn: Button = armor_grid.get_node_or_null(NodePath(key)) as Button
 			if btn != null:
+				btn.custom_minimum_size = Vector2(maxf(btn.custom_minimum_size.x, 84.0), maxf(btn.custom_minimum_size.y, 58.0))
 				_armor_buttons[key] = btn
 				var bound_call: Callable = _on_armor_slot_pressed.bind(key)
 				if not btn.pressed.is_connected(bound_call):
@@ -124,6 +125,7 @@ func _bind_slot_buttons() -> void:
 		for hand: String in CharacterState.WEAPON_SLOT_KEYS:
 			var btn: Button = weapon_grid.get_node_or_null(NodePath(hand)) as Button
 			if btn != null:
+				btn.custom_minimum_size = Vector2(maxf(btn.custom_minimum_size.x, 124.0), maxf(btn.custom_minimum_size.y, 58.0))
 				_weapon_buttons[hand] = btn
 				var bound_call: Callable = _on_weapon_slot_pressed.bind(hand)
 				if not btn.pressed.is_connected(bound_call):
@@ -134,6 +136,7 @@ func _bind_slot_buttons() -> void:
 		for i: int in range(CharacterState.MAX_NECKLACES):
 			var btn: Button = necklace_grid.get_node_or_null(NodePath("Necklace%d" % i)) as Button
 			if btn != null:
+				btn.custom_minimum_size = Vector2(maxf(btn.custom_minimum_size.x, 80.0), maxf(btn.custom_minimum_size.y, 56.0))
 				_necklace_buttons.append(btn)
 				var bound_call: Callable = _on_necklace_slot_pressed.bind(i)
 				if not btn.pressed.is_connected(bound_call):
@@ -144,6 +147,7 @@ func _bind_slot_buttons() -> void:
 		for i: int in range(CharacterState.MAX_RINGS):
 			var btn: Button = ring_grid.get_node_or_null(NodePath("Ring%d" % i)) as Button
 			if btn != null:
+				btn.custom_minimum_size = Vector2(maxf(btn.custom_minimum_size.x, 80.0), maxf(btn.custom_minimum_size.y, 56.0))
 				_ring_buttons.append(btn)
 				var bound_call: Callable = _on_ring_slot_pressed.bind(i)
 				if not btn.pressed.is_connected(bound_call):
@@ -280,9 +284,14 @@ func _refresh_stats() -> void:
 	if stats_label == null:
 		return
 	if _character_state == null:
-		stats_label.text = "STR: 0  |  INT: 0  |  VIT: 0  |  DEF: 0"
+		stats_label.text = "Lv.1 (XP: 0/100)  |  Altın: 0  |  Puan: 0\nSTR: 0  |  INT: 0  |  VIT: 0  |  DEF: 0"
 		return
-	stats_label.text = "STR: %d  |  INT: %d  |  VIT: %d  |  DEF: %d" % [
+	stats_label.text = "Lv.%d (XP: %d/%d)  |  Altın: %d  |  Puan: %d\nSTR: %d  |  INT: %d  |  VIT: %d  |  DEF: %d" % [
+		_character_state.level,
+		_character_state.current_xp,
+		_character_state.max_xp,
+		_character_state.gold,
+		_character_state.unspent_stat_points,
 		_character_state.get_total_stat("str"),
 		_character_state.get_total_stat("int"),
 		_character_state.get_total_stat("vit"),
@@ -376,8 +385,13 @@ func _apply_item_to_button(
 		if name_label != null:
 			name_label.text = empty_label
 			name_label.modulate = Color(0.68, 0.72, 0.78, 1.0)
+			name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			name_label.clip_text = false
+			name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 		if count_label != null:
 			count_label.text = ""
+			count_label.visible = false
+		btn.self_modulate = Color.WHITE
 		btn.tooltip_text = empty_label
 		return
 
@@ -398,6 +412,7 @@ func _apply_item_to_button(
 	if icon_rect != null and icon_tex != null:
 		icon_rect.texture = icon_tex
 		icon_rect.modulate = visual_color
+		icon_rect.stretch_mode = TextureRect.STRETCH_SCALE
 		icon_rect.visible = true
 		if swatch != null:
 			swatch.visible = false
@@ -412,6 +427,9 @@ func _apply_item_to_button(
 	if name_label != null:
 		name_label.text = prefix + display_name
 		name_label.modulate = Color(0.75, 0.8, 0.88, 1.0) if is_two_handed_mirror else Color.WHITE
+		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		name_label.clip_text = false
+		name_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 
 	if count_label != null:
 		if show_stack_count:
@@ -422,7 +440,9 @@ func _apply_item_to_button(
 			count_label.text = "+%d" % item.upgrade_level
 		else:
 			count_label.text = ""
+		count_label.visible = not count_label.text.is_empty()
 
+	btn.self_modulate = Color(0.88, 1.0, 0.92, 1.0) if not show_stack_count else Color.WHITE
 	btn.tooltip_text = prefix + display_name
 
 

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_ad8g8"]
+
+[resource]
+script = ExtResource("1_ad8g8")
+id = "buyucu_02_buz_sarkiti"
+display_name = "Buz Sarkıtı"
+description = "Keskin buz kristaliyle tek hedefe yüksek büyü hasarı verir."
+mana_cost = 13
+damage_type = 1
+power_multiplier = 1.6
+flat_bonus_damage = 9
+required_level = 5
+branch_name = "Büyücü"
+prerequisite_ids = Array[String](["buyucu_01_kivilcim"])

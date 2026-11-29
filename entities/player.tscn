@@ -18,4 +18,9 @@ shape = SubResource("CapsuleShape2D_rfe5m")
 script = ExtResource("2_e4p34")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=747150607]
+limit_left = 0
+limit_top = 0
+limit_right = 1280
+limit_bottom = 720
+limit_smoothed = true
 position_smoothing_enabled = true

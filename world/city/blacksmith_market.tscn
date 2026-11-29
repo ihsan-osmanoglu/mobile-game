@@ -13,9 +13,9 @@ polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
 
 [node name="ZoneTitle" type="Label" parent="." unique_id=852814572]
 offset_left = 24.0
-offset_top = 20.0
-offset_right = 24.0
-offset_bottom = 20.0
+offset_top = 674.0
+offset_right = 520.0
+offset_bottom = 702.0
 text = "Demirci ve Pazar Sokağı"
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1535657799]

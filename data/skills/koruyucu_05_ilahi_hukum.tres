@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_i85n8"]
+
+[resource]
+script = ExtResource("1_i85n8")
+id = "koruyucu_05_ilahi_hukum"
+display_name = "İlahi Hüküm"
+description = "Kutsal ışık sütunlarıyla savaş alanındaki tüm düşmanları cezalandırır."
+mana_cost = 27
+damage_type = 1
+target_type = 1
+power_multiplier = 1.6
+flat_bonus_damage = 28
+required_level = 45
+branch_name = "Koruyucu"
+prerequisite_ids = Array[String](["koruyucu_04_isik_muhru"])

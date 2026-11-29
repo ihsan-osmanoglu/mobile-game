@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://world/zone_portal.gd" id="1_231of"]
+[ext_resource type="PackedScene" path="res://entities/monster_entity.tscn" id="2_vi26g"]
+[ext_resource type="Script" path="res://entities/monster_entity.gd" id="3_54515"]
+[ext_resource type="Resource" path="res://data/monsters/forest_rabbit.tres" id="4_3qtxu"]
+[ext_resource type="Resource" path="res://data/monsters/wild_wolf.tres" id="5_3dj8h"]
+[ext_resource type="Resource" path="res://data/monsters/stone_golem.tres" id="6_8q5vw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j18s4"]
+size = Vector2(70, 140)
+
+[node name="Zone1_15" type="Node2D" unique_id=1719907482]
+
+[node name="Ground" type="Polygon2D" parent="." unique_id=1973068377]
+color = Color(0.16, 0.26, 0.16, 1)
+polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
+
+[node name="ZoneTitle" type="Label" parent="." unique_id=1838400152]
+offset_left = 24.0
+offset_top = 674.0
+offset_right = 520.0
+offset_bottom = 702.0
+text = "Yeşil Orman — Avlanma Bölgesi (Lv. 1–15)"
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1884044834]
+
+[node name="DefaultSpawn" type="Marker2D" parent="SpawnPoints" unique_id=118988821]
+position = Vector2(240, 360)
+
+[node name="FromWestGate" type="Marker2D" parent="SpawnPoints" unique_id=1148984872]
+position = Vector2(240, 360)
+
+[node name="Portals" type="Node2D" parent="." unique_id=1941120419]
+
+[node name="ToWestGate" type="Area2D" parent="Portals" unique_id=1334047204]
+position = Vector2(70, 360)
+script = ExtResource("1_231of")
+target_scene_path = "res://world/city/west_gate.tscn"
+target_spawn_point = "FromHuntingZone"
+portal_label = "Batı Kapısı"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Portals/ToWestGate" unique_id=326549194]
+shape = SubResource("RectangleShape2D_j18s4")
+
+[node name="Visual" type="Polygon2D" parent="Portals/ToWestGate" unique_id=2142465315]
+color = Color(0.25, 0.65, 0.95, 0.45)
+polygon = PackedVector2Array(-35, -70, 35, -70, 35, 70, -35, 70)
+
+[node name="Label" type="Label" parent="Portals/ToWestGate" unique_id=318863067]
+offset_left = -60.0
+offset_top = -12.0
+offset_right = -60.0
+offset_bottom = -12.0
+text = "Batı Kapısı"
+
+[node name="Monsters" type="Node2D" parent="." unique_id=158159661]
+
+[node name="ForestRabbitSolo" type="CharacterBody2D" parent="Monsters" unique_id=1516244763 instance=ExtResource("2_vi26g")]
+position = Vector2(450, 500)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_54515")
+monster_data = ExtResource("4_3qtxu")
+
+[node name="ForestRabbitPack1" type="CharacterBody2D" parent="Monsters" unique_id=1246562744 instance=ExtResource("2_vi26g")]
+position = Vector2(480, 190)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_54515")
+monster_data = ExtResource("4_3qtxu")
+
+[node name="ForestRabbitPack2" type="CharacterBody2D" parent="Monsters" unique_id=1098014058 instance=ExtResource("2_vi26g")]
+position = Vector2(560, 220)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_54515")
+monster_data = ExtResource("4_3qtxu")
+
+[node name="WildWolfPack1" type="CharacterBody2D" parent="Monsters" unique_id=1086774590 instance=ExtResource("2_vi26g")]
+position = Vector2(820, 260)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_54515")
+monster_data = ExtResource("5_3dj8h")
+
+[node name="WildWolfPack2" type="CharacterBody2D" parent="Monsters" unique_id=1346375302 instance=ExtResource("2_vi26g")]
+position = Vector2(900, 310)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_54515")
+monster_data = ExtResource("5_3dj8h")
+
+[node name="StoneGolemBoss" type="CharacterBody2D" parent="Monsters" unique_id=910840943 instance=ExtResource("2_vi26g")]
+position = Vector2(1100, 520)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_54515")
+monster_data = ExtResource("6_8q5vw")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_vgbg7"]
+
+[resource]
+script = ExtResource("1_vgbg7")
+id = "koruyucu_06_olumsuz_siper"
+display_name = "Ölümsüz Siper Darbesi"
+description = "Sarsılmaz koruyucu gücüyle tüm düşman saflarını ezen dev darbe indirir."
+mana_cost = 35
+target_type = 1
+power_multiplier = 2.15
+flat_bonus_damage = 42
+required_level = 70
+branch_name = "Koruyucu"
+prerequisite_ids = Array[String](["koruyucu_05_ilahi_hukum"])

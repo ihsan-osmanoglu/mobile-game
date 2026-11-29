@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_8p7yf"]
+
+[resource]
+script = ExtResource("1_8p7yf")
+id = "buyucu_03_alev_dalgasi"
+display_name = "Alev Dalgası"
+description = "Önündeki tüm düşmanları kavuran bir ateş dalgası yayar."
+mana_cost = 18
+damage_type = 1
+target_type = 1
+power_multiplier = 1.3
+flat_bonus_damage = 12
+required_level = 12
+branch_name = "Büyücü"
+prerequisite_ids = Array[String](["buyucu_02_buz_sarkiti"])

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_3awuq"]
+
+[resource]
+script = ExtResource("1_3awuq")
+id = "savasci_05_kanli_kasirga"
+display_name = "Kanlı Kasırga"
+description = "Savaş alanında dönen ölümcül bir fırtına yaratıp tüm düşmanları biçer."
+mana_cost = 28
+target_type = 1
+power_multiplier = 1.65
+flat_bonus_damage = 26
+required_level = 45
+branch_name = "Savaşçı"
+prerequisite_ids = Array[String](["savasci_04_zirh_yaran"])

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_5hiah"]
+
+[resource]
+script = ExtResource("1_5hiah")
+id = "buyucu_06_kozmik_patlama"
+display_name = "Kozmik Patlama"
+description = "Saf yıldız enerjisini patlatarak tüm düşmanlara yıkıcı büyü hasarı verir."
+mana_cost = 42
+damage_type = 1
+target_type = 1
+power_multiplier = 2.3
+flat_bonus_damage = 48
+required_level = 70
+branch_name = "Büyücü"
+prerequisite_ids = Array[String](["buyucu_05_meteor_yagmuru"])

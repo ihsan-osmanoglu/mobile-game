@@ -11,3 +11,4 @@ mana_cost = 20
 target_type = 1
 power_multiplier = 1.2
 flat_bonus_damage = 3
+branch_name = "Savaşçı"

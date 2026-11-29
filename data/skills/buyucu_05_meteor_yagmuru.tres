@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_g8uqf"]
+
+[resource]
+script = ExtResource("1_g8uqf")
+id = "buyucu_05_meteor_yagmuru"
+display_name = "Meteor Yağmuru"
+description = "Gökyüzünden yanan taşlar indirerek tüm düşmanları ezer."
+mana_cost = 32
+damage_type = 1
+target_type = 1
+power_multiplier = 1.75
+flat_bonus_damage = 30
+required_level = 45
+branch_name = "Büyücü"
+prerequisite_ids = Array[String](["buyucu_04_yildirim_mizraki"])

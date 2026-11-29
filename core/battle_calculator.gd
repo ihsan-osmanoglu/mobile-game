@@ -142,6 +142,106 @@ static func can_use_skill(current_mana: int, skill: SkillData) -> bool:
 	return current_mana >= maxi(0, skill.mana_cost)
 
 
+## Rolls monster drop table entries and returns generated ItemInstance rewards.
+static func roll_drops(drop_table: Array) -> Array[ItemInstance]:
+	var drops: Array[ItemInstance] = []
+	for entry: Variant in drop_table:
+		if not (entry is Dictionary):
+			continue
+		var d: Dictionary = entry as Dictionary
+		var tmpl: ItemTemplate = _resolve_drop_template(d)
+		if tmpl == null:
+			continue
+
+		var raw_chance: Variant = d.get("chance", 0.0)
+		var chance: float = float(raw_chance) if (raw_chance is float or raw_chance is int) else 0.0
+		if chance <= 0.0:
+			continue
+
+		if chance >= 100.0 or (randf() * 100.0 <= chance):
+			var raw_qty: Variant = d.get("quantity", 1)
+			var qty: int = maxi(1, int(raw_qty)) if (raw_qty is int or raw_qty is float) else 1
+			drops.append(ItemInstance.new(tmpl, qty))
+	return drops
+
+
+## Sums victory XP/gold and rolls drops from `enemies`, applying them to `state`.
+static func grant_victory_rewards(state: CharacterState, enemies: Array[Dictionary]) -> Dictionary:
+	var added_items: Array[Dictionary] = []
+	var overflow_items: Array[Dictionary] = []
+	if state == null:
+		return {
+			"xp_gained": 0,
+			"gold_gained": 0,
+			"levels_gained": 0,
+			"new_level": 1,
+			"stat_points_gained": 0,
+			"added_items": added_items,
+			"overflow_items": overflow_items,
+		}
+
+	var total_xp: int = 0
+	var total_gold: int = 0
+	var rolled_drops: Array[ItemInstance] = []
+
+	for enemy: Dictionary in enemies:
+		total_xp += _read_non_neg_int(enemy, "xp_reward")
+		total_gold += _read_non_neg_int(enemy, "gold_reward")
+		var raw_table: Variant = enemy.get("drop_table", null)
+		if raw_table is Array:
+			rolled_drops.append_array(roll_drops(raw_table as Array))
+
+	for drop: ItemInstance in rolled_drops:
+		if drop == null or drop.quantity <= 0:
+			continue
+		var item_name: String = drop.template_id
+		if drop.template != null and not drop.template.display_name.is_empty():
+			item_name = drop.template.display_name
+		var original_qty: int = drop.quantity
+		var leftover: int = state.inventory.add_item(drop) if state.inventory != null else original_qty
+		var added_qty: int = maxi(0, original_qty - leftover)
+		if added_qty > 0:
+			added_items.append({"name": item_name, "quantity": added_qty})
+		if leftover > 0:
+			overflow_items.append({"name": item_name, "quantity": leftover})
+
+	var levels_gained: int = state.add_xp(total_xp)
+	state.add_gold(total_gold)
+
+	return {
+		"xp_gained": total_xp,
+		"gold_gained": total_gold,
+		"levels_gained": levels_gained,
+		"new_level": state.level,
+		"stat_points_gained": levels_gained * CharacterState.STAT_POINTS_PER_LEVEL,
+		"added_items": added_items,
+		"overflow_items": overflow_items,
+	}
+
+
+static func _resolve_drop_template(entry: Dictionary) -> ItemTemplate:
+	var raw_item: Variant = entry.get("item", null)
+	if raw_item is ItemTemplate:
+		return raw_item as ItemTemplate
+	var raw_path: Variant = entry.get("item_path", "")
+	if raw_path is String:
+		var path: String = (raw_path as String).strip_edges()
+		if not path.is_empty() and ResourceLoader.exists(path):
+			var loaded: Resource = ResourceLoader.load(path)
+			if loaded is ItemTemplate:
+				return loaded as ItemTemplate
+	return null
+
+
+static func _read_non_neg_int(data: Dictionary, key: String) -> int:
+	if not data.has(key):
+		return 0
+	var val: Variant = data.get(key)
+	if val is int or val is float:
+		return maxi(0, int(val))
+	return 0
+
+
 static func _get_unique_equipped_items(state: CharacterState) -> Array[ItemInstance]:
 	var items: Array[ItemInstance] = []
 	if state == null:

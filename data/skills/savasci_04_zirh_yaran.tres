@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_tcnwp"]
+
+[resource]
+script = ExtResource("1_tcnwp")
+id = "savasci_04_zirh_yaran"
+display_name = "Zırh Yaran"
+description = "Ağır zırhları delen yıkıcı bir tek hedef saldırısı yapar."
+mana_cost = 22
+power_multiplier = 1.95
+flat_bonus_damage = 18
+required_level = 25
+branch_name = "Savaşçı"
+prerequisite_ids = Array[String](["savasci_03_genis_savurma"])

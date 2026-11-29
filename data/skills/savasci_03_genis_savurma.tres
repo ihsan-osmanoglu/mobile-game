@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_v6bw6"]
+
+[resource]
+script = ExtResource("1_v6bw6")
+id = "savasci_03_genis_savurma"
+display_name = "Geniş Savurma"
+description = "Silahı geniş bir yay çizerek savurur ve tüm düşmanlara vurur."
+mana_cost = 16
+target_type = 1
+power_multiplier = 1.25
+flat_bonus_damage = 10
+required_level = 12
+branch_name = "Savaşçı"
+prerequisite_ids = Array[String](["savasci_02_ikili_darbe"])

@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/exploration_hud.gd" id="1_dbj6h"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gw17g"]
+bg_color = Color(0.09, 0.11, 0.16, 0.86)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.4, 0.54, 0.95)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2b0tg"]
+bg_color = Color(0.14, 0.16, 0.22, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ic32w"]
+bg_color = Color(0.78, 0.2, 0.24, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8i5jr"]
+bg_color = Color(0.14, 0.16, 0.22, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ai4e2"]
+bg_color = Color(0.2, 0.46, 0.86, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="ExplorationHUD" type="Control" unique_id=1930117341]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_dbj6h")
+
+[node name="MiniHudPanel" type="PanelContainer" parent="." unique_id=402197713]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 276.0
+offset_bottom = 126.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gw17g")
+
+[node name="MarginContainer" type="MarginContainer" parent="MiniHudPanel" unique_id=1523255555]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MiniHudPanel/MarginContainer" unique_id=17241224]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="TopRow" type="HBoxContainer" parent="MiniHudPanel/MarginContainer/VBoxContainer" unique_id=817487607]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="LevelLabel" type="Label" parent="MiniHudPanel/MarginContainer/VBoxContainer/TopRow" unique_id=523242193]
+unique_name_in_owner = true
+modulate = Color(0.92, 0.96, 1, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Lv.1"
+
+[node name="GoldLabel" type="Label" parent="MiniHudPanel/MarginContainer/VBoxContainer/TopRow" unique_id=1778927041]
+unique_name_in_owner = true
+modulate = Color(1, 0.86, 0.36, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Altın: 0"
+horizontal_alignment = 2
+
+[node name="HpBar" type="ProgressBar" parent="MiniHudPanel/MarginContainer/VBoxContainer" unique_id=50654001]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_2b0tg")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ic32w")
+value = 100.0
+show_percentage = false
+
+[node name="HpLabel" type="Label" parent="MiniHudPanel/MarginContainer/VBoxContainer/HpBar" unique_id=1492694071]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "HP: 200 / 200"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MpBar" type="ProgressBar" parent="MiniHudPanel/MarginContainer/VBoxContainer" unique_id=2096616901]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_8i5jr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ai4e2")
+value = 100.0
+show_percentage = false
+
+[node name="MpLabel" type="Label" parent="MiniHudPanel/MarginContainer/VBoxContainer/MpBar" unique_id=208989870]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "MP: 100 / 100"
+horizontal_alignment = 1
+vertical_alignment = 1

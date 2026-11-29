@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_1b58i"]
+
+[resource]
+script = ExtResource("1_1b58i")
+id = "savasci_01_sert_kesik"
+display_name = "Sert Kesik"
+description = "Tek hedefe hızlı ve güçlü bir kılıç kesişi indirir."
+mana_cost = 8
+power_multiplier = 1.35
+flat_bonus_damage = 4
+branch_name = "Savaşçı"

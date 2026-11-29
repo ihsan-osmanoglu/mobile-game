@@ -304,11 +304,14 @@ func _apply_enemy_hud(slot_index: int, enemy: Dictionary) -> void:
 	var hp_label: Label = _enemy_hp_labels[slot_index]
 
 	var enemy_name: String = str(enemy.get("name", "Düşman"))
+	var raw_level: Variant = enemy.get("level", 0)
+	var level: int = int(raw_level) if (raw_level is int or raw_level is float) else 0
+	var display_title: String = "Lv.%d %s" % [level, enemy_name] if level > 0 else enemy_name
 	var hp: int = maxi(0, int(enemy.get("hp", 0)))
 	var max_hp: int = maxi(1, int(enemy.get("max_hp", 1)))
 
 	if name_label != null:
-		name_label.text = enemy_name
+		name_label.text = display_title
 	if hp_bar != null:
 		hp_bar.max_value = float(max_hp)
 		hp_bar.value = float(hp)
@@ -542,6 +545,9 @@ func _find_first_alive_enemy() -> int:
 
 
 func _resolve_enemy_color(enemy: Dictionary, slot_index: int) -> Color:
+	var raw_color: Variant = enemy.get("visual_color", null)
+	if raw_color is Color:
+		return raw_color as Color
 	var dmg_type: String = str(enemy.get("damage_type", "PHYSICAL")).to_upper()
 	if dmg_type == "MAGIC":
 		return Color(0.55, 0.34, 0.78, 1.0)

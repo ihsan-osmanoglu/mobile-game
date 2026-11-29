@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_gfqeu"]
+
+[resource]
+script = ExtResource("1_gfqeu")
+id = "buyucu_04_yildirim_mizraki"
+display_name = "Yıldırım Mızrağı"
+description = "Gökten çağırdığı yoğun şimşeği tek düşmana saplar."
+mana_cost = 24
+damage_type = 1
+power_multiplier = 2.05
+flat_bonus_damage = 20
+required_level = 25
+branch_name = "Büyücü"
+prerequisite_ids = Array[String](["buyucu_03_alev_dalgasi"])

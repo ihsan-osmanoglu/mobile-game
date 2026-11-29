@@ -1,0 +1,636 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/character_progression_ui.gd" id="1_7fu08"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ih5fq"]
+bg_color = Color(0.11, 0.13, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.42, 0.54, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dvjob"]
+bg_color = Color(0.08, 0.1, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.38, 0.5, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="CharacterProgressionUI" type="Control" unique_id=461583492]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_7fu08")
+
+[node name="ProgressionToggleButton" type="Button" parent="." unique_id=1691952716]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(144, 48)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -276.0
+offset_top = 16.0
+offset_right = -132.0
+offset_bottom = 64.0
+grow_horizontal = 0
+text = "Yetenek & Stat"
+
+[node name="ProgressionWindow" type="Control" parent="." unique_id=1984282923]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="ProgressionWindow" unique_id=251330649]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="WindowMargin" type="MarginContainer" parent="ProgressionWindow" unique_id=153757510]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="MainPanel" type="PanelContainer" parent="ProgressionWindow/WindowMargin" unique_id=115965023]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_ih5fq")
+
+[node name="ContentMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel" unique_id=1295929322]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="MainVBox" type="VBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin" unique_id=1216400454]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderBar" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox" unique_id=1219037774]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/HeaderBar" unique_id=849617130]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Karakter Gelişimi & Yetenekler"
+vertical_alignment = 1
+
+[node name="PointsSummaryLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/HeaderBar" unique_id=1703322159]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Lv.1  |  Stat Puanı: 0  |  Yetenek Puanı: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/HeaderBar" unique_id=504778543]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 48)
+layout_mode = 2
+text = "Kapat"
+
+[node name="TabBar" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox" unique_id=60175638]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatTabButton" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/TabBar" unique_id=1885479323]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 48)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Stat Dağıtımı"
+
+[node name="SkillTabButton" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/TabBar" unique_id=1648442540]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 48)
+layout_mode = 2
+toggle_mode = true
+text = "Yetenek Ağacı & Loadout"
+
+[node name="FeedbackLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/TabBar" unique_id=1187539991]
+unique_name_in_owner = true
+modulate = Color(1, 0.88, 0.45, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+
+[node name="StatPanel" type="VBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox" unique_id=1089515221]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="StatPointsLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel" unique_id=767210976]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Kalan Stat Puanı: 0"
+
+[node name="StatColumnsHBox" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel" unique_id=985161691]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="BaseStatsPanel" type="PanelContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox" unique_id=613689617]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dvjob")
+
+[node name="BaseMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel" unique_id=1775014134]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="BaseVBox" type="VBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin" unique_id=1014913214]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BaseStatsHeader" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox" unique_id=1638894098]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Temel Statlar"
+
+[node name="StrRow" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox" unique_id=761401196]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StrValueLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/StrRow" unique_id=1240492454]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "STR (Güç): 10"
+vertical_alignment = 1
+
+[node name="StrPlusButton" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/StrRow" unique_id=767117847]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "+"
+
+[node name="IntRow" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox" unique_id=180625487]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="IntValueLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/IntRow" unique_id=542220783]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "INT (Zeka): 10"
+vertical_alignment = 1
+
+[node name="IntPlusButton" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/IntRow" unique_id=261584546]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "+"
+
+[node name="VitRow" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox" unique_id=1062469635]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="VitValueLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/VitRow" unique_id=401731324]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "VIT (Canlılık): 10"
+vertical_alignment = 1
+
+[node name="VitPlusButton" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/VitRow" unique_id=1858372395]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "+"
+
+[node name="DefRow" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox" unique_id=507003591]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DefValueLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/DefRow" unique_id=393012185]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "DEF (Savunma): 10"
+vertical_alignment = 1
+
+[node name="DefPlusButton" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/BaseStatsPanel/BaseMargin/BaseVBox/DefRow" unique_id=1918084346]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(56, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "+"
+
+[node name="DerivedStatsPanel" type="PanelContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox" unique_id=1467784902]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dvjob")
+
+[node name="DerivedMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel" unique_id=456673839]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="DerivedVBox" type="VBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin" unique_id=1290238161]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="DerivedStatsHeader" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin/DerivedVBox" unique_id=1245400682]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Türetilmiş Savaş Statları"
+
+[node name="MaxHpLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin/DerivedVBox" unique_id=1693118616]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Max HP: 200"
+
+[node name="MaxMpLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin/DerivedVBox" unique_id=904183366]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Max MP: 100"
+
+[node name="PhysAtkLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin/DerivedVBox" unique_id=828846518]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Fiziksel Saldırı: 20"
+
+[node name="MagicAtkLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin/DerivedVBox" unique_id=604135477]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Büyü Saldırısı: 20"
+
+[node name="PhysDefLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin/DerivedVBox" unique_id=2138375955]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Fiziksel Savunma: 10"
+
+[node name="MagicDefLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/StatPanel/StatColumnsHBox/DerivedStatsPanel/DerivedMargin/DerivedVBox" unique_id=855299424]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Büyü Direnci: 10"
+
+[node name="SkillPanel" type="VBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox" unique_id=381007346]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="SkillTopRow" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel" unique_id=2110871648]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SkillPointsLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/SkillTopRow" unique_id=1426082523]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Kalan Yetenek Puanı: 0"
+
+[node name="SkillHintLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/SkillTopRow" unique_id=1799045678]
+modulate = Color(0.75, 0.82, 0.92, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Açılabilir yetenek: Aç  |  Açık yetenek: Aktif yuvaya ekle"
+horizontal_alignment = 2
+clip_text = true
+
+[node name="BranchesHBox" type="HBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel" unique_id=1351704463]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="LoadoutSection" type="VBoxContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel" unique_id=552028817]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LoadoutHeader" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection" unique_id=1481030553]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Aktif Skill Yuvaları (0/10)"
+
+[node name="LoadoutGrid" type="GridContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection" unique_id=641472765]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 10
+
+[node name="LoadoutSlot0" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=2083159957]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot0" unique_id=1080116672]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot0/SlotMargin" unique_id=15537037]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "1: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot1" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=272105688]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot1" unique_id=405178661]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot1/SlotMargin" unique_id=1538300601]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "2: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot2" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=1349416325]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot2" unique_id=1064072300]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot2/SlotMargin" unique_id=1345675416]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "3: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot3" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=761390820]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot3" unique_id=1583793929]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot3/SlotMargin" unique_id=1098768055]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "4: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot4" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=14073735]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot4" unique_id=1252284247]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot4/SlotMargin" unique_id=1893789514]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "5: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot5" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=825910409]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot5" unique_id=2123316488]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot5/SlotMargin" unique_id=1185387083]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "6: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot6" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=2035481651]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot6" unique_id=737482295]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot6/SlotMargin" unique_id=202243130]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "7: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot7" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=728971110]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot7" unique_id=1898020592]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot7/SlotMargin" unique_id=703585374]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "8: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot8" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=1999503943]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot8" unique_id=731061054]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot8/SlotMargin" unique_id=8331200]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "9: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="LoadoutSlot9" type="Button" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid" unique_id=504896562]
+custom_minimum_size = Vector2(96, 56)
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+
+[node name="SlotMargin" type="MarginContainer" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot9" unique_id=1764302338]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 3
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 3
+
+[node name="SlotLabel" type="Label" parent="ProgressionWindow/WindowMargin/MainPanel/ContentMargin/MainVBox/SkillPanel/LoadoutSection/LoadoutGrid/LoadoutSlot9/SlotMargin" unique_id=1245740319]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "10: Boş"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3

@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Resource" path="res://data/test_items/potion_mana.tres" id="1_yieeu"]
+[ext_resource type="Resource" path="res://data/test_items/helmet_iron.tres" id="2_5dk6t"]
+[ext_resource type="Resource" path="res://data/test_items/axe_2h_war.tres" id="3_eaq8c"]
+[ext_resource type="Resource" path="res://data/test_items/necklace_ruby.tres" id="4_4bbgu"]
+[ext_resource type="Script" path="res://data/monster_data.gd" id="5_t03ba"]
+
+[resource]
+script = ExtResource("5_t03ba")
+id = "stone_golem"
+monster_name = "Kaya Golemi"
+level = 8
+is_aggressive = true
+aggro_radius = 160.0
+move_speed = 85.0
+max_hp = 150
+physical_attack = 22
+physical_defense = 24
+magic_resistance = 1
+xp_reward = 140
+gold_reward = 65
+drop_table = Array[Dictionary]([{
+"chance": 60.0,
+"item": ExtResource("1_yieeu"),
+"quantity": 1
+}, {
+"chance": 35.0,
+"item": ExtResource("2_5dk6t"),
+"quantity": 1
+}, {
+"chance": 25.0,
+"item": ExtResource("3_eaq8c"),
+"quantity": 1
+}, {
+"chance": 20.0,
+"item": ExtResource("4_4bbgu"),
+"quantity": 1
+}])
+visual_color = Color(0.42, 0.45, 0.5, 1)

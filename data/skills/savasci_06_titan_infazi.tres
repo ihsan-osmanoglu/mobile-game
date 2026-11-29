@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_7en2f"]
+
+[resource]
+script = ExtResource("1_7en2f")
+id = "savasci_06_titan_infazi"
+display_name = "Titan İnfazı"
+description = "Tüm savaşçı gücünü tek noktada toplayarak devasa fiziksel hasar verir."
+mana_cost = 38
+power_multiplier = 2.6
+flat_bonus_damage = 45
+required_level = 70
+branch_name = "Savaşçı"
+prerequisite_ids = Array[String](["savasci_05_kanli_kasirga"])

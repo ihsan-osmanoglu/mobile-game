@@ -6,6 +6,8 @@ extends CharacterBody2D
 @export var move_speed: float = 220.0
 ## Distance threshold in pixels at which the player stops at the target.
 @export var arrival_threshold: float = 6.0
+## Distance threshold in pixels at which the player engages a clicked monster.
+@export var monster_engage_distance: float = 54.0
 
 @onready var _player_rig: PlayerRig = get_node_or_null(^"PlayerRig") as PlayerRig
 
@@ -13,6 +15,7 @@ var character_state: CharacterState = CharacterState.new()
 var _target_position: Vector2 = Vector2.ZERO
 var _is_moving: bool = false
 var _in_battle: bool = false
+var _target_monster: MonsterEntity = null
 
 
 func _ready() -> void:
@@ -55,11 +58,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	var world_pos: Vector2 = get_canvas_transform().affine_inverse() * screen_pos
 	var battle_trigger: BattleTrigger = _find_battle_trigger_at(world_pos)
 	if battle_trigger != null:
+		_target_monster = null
 		_stop_movement()
 		viewport.set_input_as_handled()
 		battle_trigger.trigger_battle()
 		return
 
+	var monster: MonsterEntity = _find_monster_at(world_pos)
+	if monster != null:
+		engage_monster(monster)
+		viewport.set_input_as_handled()
+		return
+
+	_target_monster = null
 	_target_position = world_pos
 	_is_moving = true
 	viewport.set_input_as_handled()
@@ -69,6 +80,20 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _target_monster != null:
+		if not is_instance_valid(_target_monster) or _target_monster.is_queued_for_deletion():
+			_target_monster = null
+			_stop_movement()
+			return
+		if global_position.distance_to(_target_monster.global_position) <= monster_engage_distance:
+			var monster_to_engage: MonsterEntity = _target_monster
+			_target_monster = null
+			_stop_movement()
+			monster_to_engage.engage_by_player()
+			return
+		_target_position = _target_monster.global_position
+		_is_moving = true
+
 	if not _is_moving:
 		return
 
@@ -91,14 +116,37 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
+	if _target_monster != null and is_instance_valid(_target_monster) and not _target_monster.is_queued_for_deletion():
+		if global_position.distance_to(_target_monster.global_position) <= monster_engage_distance:
+			var engaged_monster: MonsterEntity = _target_monster
+			_target_monster = null
+			_stop_movement()
+			engaged_monster.engage_by_player()
+			return
+
 	if global_position.distance_to(_target_position) <= arrival_threshold:
 		_stop_movement()
 	elif get_slide_collision_count() > 0 and get_real_velocity().length_squared() < 1.0:
 		_stop_movement()
 
 
+## Walks toward a monster (if out of range) and engages it in player-initiated combat.
+func engage_monster(monster: MonsterEntity) -> void:
+	if _in_battle or monster == null or not is_instance_valid(monster) or monster.is_queued_for_deletion():
+		return
+	if global_position.distance_to(monster.global_position) <= monster_engage_distance:
+		_target_monster = null
+		_stop_movement()
+		monster.engage_by_player()
+		return
+	_target_monster = monster
+	_target_position = monster.global_position
+	_is_moving = true
+
+
 ## Teleports the player to a zone spawn point and clears residual movement state.
 func set_spawn_position(spawn_pos: Vector2) -> void:
+	_target_monster = null
 	_is_moving = false
 	velocity = Vector2.ZERO
 	_target_position = spawn_pos
@@ -127,8 +175,29 @@ func _find_battle_trigger_at(world_pos: Vector2) -> BattleTrigger:
 	return null
 
 
+func _find_monster_at(world_pos: Vector2) -> MonsterEntity:
+	var world_2d: World2D = get_world_2d()
+	if world_2d == null:
+		return null
+	var query: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
+	query.position = world_pos
+	query.collide_with_areas = true
+	query.collide_with_bodies = true
+	var hits: Array[Dictionary] = world_2d.direct_space_state.intersect_point(query, 8)
+	for hit: Dictionary in hits:
+		var collider: Object = hit.get("collider", null) as Object
+		if collider is MonsterEntity:
+			return collider as MonsterEntity
+		if collider is Node:
+			var parent_node: Node = (collider as Node).get_parent()
+			if parent_node is MonsterEntity:
+				return parent_node as MonsterEntity
+	return null
+
+
 func _on_battle_started(_snapshot: Dictionary) -> void:
 	_in_battle = true
+	_target_monster = null
 	_stop_movement()
 
 

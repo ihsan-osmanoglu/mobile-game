@@ -1,7 +1,7 @@
-[gd_scene format=3 uid="uid://bo1t4qe0kpesf"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://dpikut51iqjwf" path="res://world/zone_portal.gd" id="1_6ponm"]
-[ext_resource type="Script" uid="uid://c6wq2d3ofmi0" path="res://entities/battle_trigger.gd" id="2_631la"]
+[ext_resource type="Script" path="res://world/zone_portal.gd" id="1_6ponm"]
+[ext_resource type="Script" path="res://entities/battle_trigger.gd" id="2_631la"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_631la"]
 size = Vector2(140, 70)
@@ -17,9 +17,9 @@ polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
 
 [node name="ZoneTitle" type="Label" parent="." unique_id=879336950]
 offset_left = 24.0
-offset_top = 20.0
-offset_right = 24.0
-offset_bottom = 20.0
+offset_top = 674.0
+offset_right = 520.0
+offset_bottom = 702.0
 text = "Eğitim / Skill Ustaları Alanı"
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1693355334]

@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bia5tlwtqlk70"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://dpikut51iqjwf" path="res://world/zone_portal.gd" id="1_36wc5"]
+[ext_resource type="Script" path="res://world/zone_portal.gd" id="1_36wc5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jjufa"]
 size = Vector2(140, 70)
@@ -22,9 +22,9 @@ polygon = PackedVector2Array(-2000, -2000, 4000, -2000, 4000, 4000, -2000, 4000)
 
 [node name="ZoneTitle" type="Label" parent="." unique_id=1082681847]
 offset_left = 24.0
-offset_top = 20.0
-offset_right = 24.0
-offset_bottom = 20.0
+offset_top = 674.0
+offset_right = 520.0
+offset_bottom = 702.0
 text = "Şehir Meydanı"
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1015068323]
@@ -110,7 +110,7 @@ offset_bottom = -12.0
 text = "Batı Kapısı"
 
 [node name="ToEastGate" type="Area2D" parent="Portals" unique_id=609854152]
-position = Vector2(1210, 360)
+position = Vector2(1140, 360)
 script = ExtResource("1_36wc5")
 target_scene_path = "res://world/city/east_gate.tscn"
 target_spawn_point = "FromCitySquare"
@@ -124,8 +124,8 @@ color = Color(0.25, 0.65, 0.95, 0.45)
 polygon = PackedVector2Array(-35, -70, 35, -70, 35, 70, -35, 70)
 
 [node name="Label" type="Label" parent="Portals/ToEastGate" unique_id=375715534]
-offset_left = -60.0
+offset_left = -45.0
 offset_top = -12.0
-offset_right = -60.0
+offset_right = 45.0
 offset_bottom = -12.0
 text = "Doğu Kapısı"

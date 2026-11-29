@@ -22,6 +22,7 @@ var _enemies_acted_this_round: bool = false
 var _selected_target: int = 0
 var _action_in_progress: bool = false
 var _battle_session_id: int = 0
+var last_victory_rewards: Dictionary = {}
 
 
 func _ready() -> void:
@@ -39,7 +40,7 @@ func set_selected_target(target_index: int) -> void:
 	if _enemies.is_empty():
 		_selected_target = target_index
 		return
-	if target_index < _enemies.size() and (_enemies[target_index].get("hp", 0) as int) > 0:
+	if target_index < _enemies.size() and _is_enemy_alive(_enemies[target_index]):
 		_selected_target = target_index
 
 
@@ -82,6 +83,7 @@ func start_battle_with_state(
 	_player_acted_this_round = false
 	_enemies_acted_this_round = false
 	_selected_target = 0
+	last_victory_rewards = {}
 
 	var max_hp: int = BattleCalculator.get_player_max_hp(_character_state)
 	var max_mana: int = BattleCalculator.get_player_max_mana(_character_state)
@@ -120,6 +122,10 @@ func submit_basic_attack(target_index: int = -1) -> bool:
 	var damage: int = BattleCalculator.calculate_physical_damage(power, target_def, 1.0, 0, false)
 	var new_hp: int = maxi(0, (target.get("hp", 0) as int) - damage)
 	target["hp"] = new_hp
+	if target.has("current_hp"):
+		target["current_hp"] = new_hp
+	if new_hp <= 0:
+		target["is_dead"] = true
 
 	_emit_log("Düz Vuruş -> %s: %d hasar (Kalan HP: %d)" % [
 		target.get("name", "Düşman") as String,
@@ -186,9 +192,9 @@ func submit_skill(skill_index: int, target_index: int = -1) -> bool:
 		_character_state.current_mana = maxi(0, _character_state.current_mana - maxi(0, skill.mana_cost))
 		for i: int in range(_enemies.size()):
 			var enemy: Dictionary = _enemies[i]
-			var enemy_hp: int = enemy.get("hp", 0) as int
-			if enemy_hp <= 0:
+			if not _is_enemy_alive(enemy):
 				continue
+			var enemy_hp: int = enemy.get("hp", 0) as int
 			var enemy_pdef: int = enemy.get("phys_def", 0) as int
 			var enemy_mres: int = enemy.get("magic_res", 0) as int
 			var dmg: int = BattleCalculator.calculate_skill_damage(
@@ -200,6 +206,10 @@ func submit_skill(skill_index: int, target_index: int = -1) -> bool:
 			)
 			var new_hp: int = maxi(0, enemy_hp - dmg)
 			enemy["hp"] = new_hp
+			if enemy.has("current_hp"):
+				enemy["current_hp"] = new_hp
+			if new_hp <= 0:
+				enemy["is_dead"] = true
 			hit_indices.append(i)
 			hit_damages.append(dmg)
 			_emit_log("%s -> %s: %d hasar (Kalan HP: %d)" % [
@@ -228,6 +238,10 @@ func submit_skill(skill_index: int, target_index: int = -1) -> bool:
 		_character_state.current_mana = maxi(0, _character_state.current_mana - maxi(0, skill.mana_cost))
 		var new_hp: int = maxi(0, (target.get("hp", 0) as int) - dmg)
 		target["hp"] = new_hp
+		if target.has("current_hp"):
+			target["current_hp"] = new_hp
+		if new_hp <= 0:
+			target["is_dead"] = true
 		hit_indices.append(resolved_index)
 		hit_damages.append(dmg)
 		_emit_log("%s -> %s: %d hasar (Kalan HP: %d)" % [
@@ -292,6 +306,16 @@ func submit_potion(is_mana_potion: bool) -> bool:
 	_player_acted_this_round = true
 	_advance_turn()
 	return true
+
+
+## Returns the active CharacterState for the current battle, or null.
+func get_character_state() -> CharacterState:
+	return _character_state
+
+
+## Returns the reward summary dictionary computed on the most recent victory.
+func get_last_victory_rewards() -> Dictionary:
+	return last_victory_rewards.duplicate(true)
 
 
 ## Returns a serializable snapshot of the current battle state for UI and tests.
@@ -405,7 +429,7 @@ func _run_enemy_phase_async(session_id: int, initial_delay: float) -> void:
 
 	var alive_indices: Array[int] = []
 	for enemy_idx: int in range(_enemies.size()):
-		if (_enemies[enemy_idx].get("hp", 0) as int) > 0:
+		if _is_enemy_alive(_enemies[enemy_idx]):
 			alive_indices.append(enemy_idx)
 
 	for step: int in range(alive_indices.size()):
@@ -413,6 +437,12 @@ func _run_enemy_phase_async(session_id: int, initial_delay: float) -> void:
 		var enemy: Dictionary = _enemies[enemy_idx]
 		if _character_state.current_hp <= 0:
 			break
+
+		var current_hp: int = int(enemy.get("current_hp", enemy.get("hp", 0)))
+		var hp_val: int = enemy.get("hp", 0) as int
+		var is_dead: bool = bool(enemy.get("is_dead", false))
+		if hp_val <= 0 or current_hp <= 0 or is_dead:
+			continue
 
 		var enemy_name: String = enemy.get("name", "Düşman") as String
 		var dmg_type: String = (enemy.get("damage_type", "PHYSICAL") as String).to_upper()
@@ -526,15 +556,56 @@ func _complete_round_async(session_id: int, delay_seconds: float) -> void:
 func _handle_victory() -> void:
 	_state = BattleState.VICTORY
 	_player_blocking = false
-	_emit_log("Zafer! Tüm düşmanlar yenildi.")
+	last_victory_rewards = BattleCalculator.grant_victory_rewards(_character_state, _enemies)
+
+	var xp_gained: int = int(last_victory_rewards.get("xp_gained", 0))
+	var gold_gained: int = int(last_victory_rewards.get("gold_gained", 0))
+	var levels_gained: int = int(last_victory_rewards.get("levels_gained", 0))
+	var new_level: int = int(last_victory_rewards.get("new_level", 1))
+	var stat_points_gained: int = int(last_victory_rewards.get("stat_points_gained", 0))
+	var added_items: Array = last_victory_rewards.get("added_items", []) as Array
+	var overflow_items: Array = last_victory_rewards.get("overflow_items", []) as Array
+
+	if not added_items.is_empty() and EventBus != null:
+		EventBus.inventory_updated.emit()
+
+	var summary_lines: Array[String] = [
+		"Tüm düşmanlar yenildi!",
+		"Kazanılan XP: +%d  |  Altın: +%d" % [xp_gained, gold_gained],
+	]
+	if levels_gained > 0:
+		summary_lines.append("Seviye Atladın! Lv.%d (+%d Stat Puanı)" % [new_level, stat_points_gained])
+
+	var added_parts: Array[String] = _format_reward_item_parts(added_items)
+	if added_parts.is_empty():
+		summary_lines.append("Ganimet: Eşya düşmedi")
+	else:
+		summary_lines.append("Ganimet: %s" % ", ".join(added_parts))
+
+	var overflow_parts: Array[String] = _format_reward_item_parts(overflow_items)
+	if not overflow_parts.is_empty():
+		summary_lines.append("Çanta Dolu! Alınamayan: %s" % ", ".join(overflow_parts))
+
+	var summary: String = "\n".join(summary_lines)
+
+	var log_msg: String = "Zafer! Tüm düşmanlar yenildi. +%d XP, +%d Altın" % [xp_gained, gold_gained]
+	if levels_gained > 0:
+		log_msg += " | Seviye Atladın: Lv.%d (+%d Stat Puanı)" % [new_level, stat_points_gained]
+	if not added_parts.is_empty():
+		log_msg += " | Ganimet: %s" % ", ".join(added_parts)
+	if not overflow_parts.is_empty():
+		log_msg += " | Çanta Dolu! Alınamayan: %s" % ", ".join(overflow_parts)
+	_emit_log(log_msg)
+
 	if EventBus != null:
 		EventBus.battle_turn_changed.emit(int(_state), _round_number, get_battle_snapshot())
-		EventBus.battle_result_ready.emit(true, "Tüm düşmanlar yenildi!")
+		EventBus.battle_result_ready.emit(true, summary)
 
 
 func _handle_defeat() -> void:
 	_state = BattleState.DEFEAT
 	_player_blocking = false
+	last_victory_rewards = {}
 	if _character_state != null:
 		_character_state.current_hp = BattleCalculator.get_player_max_hp(_character_state)
 		_character_state.current_mana = BattleCalculator.get_player_max_mana(_character_state)
@@ -587,22 +658,36 @@ func _normalize_enemies(raw_enemies: Array[Dictionary]) -> Array[Dictionary]:
 		if damage_type != "MAGIC":
 			damage_type = "PHYSICAL"
 
-		normalized.append({
+		var drop_table: Array = []
+		var raw_drops: Variant = raw.get("drop_table", null)
+		if raw_drops is Array:
+			drop_table = (raw_drops as Array).duplicate(true)
+
+		var entry: Dictionary = {
+			"monster_id": str(raw.get("monster_id", "")),
 			"name": enemy_name,
+			"level": maxi(0, _read_int(raw, "level", 0)),
 			"hp": hp,
 			"max_hp": max_hp,
+			"is_dead": false,
 			"attack": attack,
 			"magic_attack": magic_attack,
 			"phys_def": phys_def,
 			"magic_res": magic_res,
 			"damage_type": damage_type,
-		})
+			"xp_reward": maxi(0, _read_int(raw, "xp_reward", 0)),
+			"gold_reward": maxi(0, _read_int(raw, "gold_reward", 0)),
+			"drop_table": drop_table,
+		}
+		if raw.get("visual_color", null) is Color:
+			entry["visual_color"] = raw["visual_color"]
+		normalized.append(entry)
 	return normalized
 
 
 func _are_all_enemies_dead() -> bool:
 	for enemy: Dictionary in _enemies:
-		if (enemy.get("hp", 0) as int) > 0:
+		if _is_enemy_alive(enemy):
 			return false
 	return true
 
@@ -610,12 +695,19 @@ func _are_all_enemies_dead() -> bool:
 func _resolve_alive_target_index(target_index: int) -> int:
 	if target_index < 0 or target_index >= _enemies.size():
 		return -1
-	if (_enemies[target_index].get("hp", 0) as int) > 0:
+	if _is_enemy_alive(_enemies[target_index]):
 		return target_index
 	for i: int in range(_enemies.size()):
-		if (_enemies[i].get("hp", 0) as int) > 0:
+		if _is_enemy_alive(_enemies[i]):
 			return i
 	return -1
+
+
+func _is_enemy_alive(enemy: Dictionary) -> bool:
+	var hp_val: int = enemy.get("hp", 0) as int
+	var current_hp: int = int(enemy.get("current_hp", enemy.get("hp", 1)))
+	var is_dead: bool = bool(enemy.get("is_dead", false))
+	return hp_val > 0 and current_hp > 0 and not is_dead
 
 
 func _find_potion_slot(is_mana_potion: bool) -> int:
@@ -648,6 +740,18 @@ func _count_potions(is_mana_potion: bool) -> int:
 		elif not is_mana_potion and item.template.heal_hp > 0:
 			total += item.quantity
 	return total
+
+
+func _format_reward_item_parts(items: Array) -> Array[String]:
+	var parts: Array[String] = []
+	for entry: Variant in items:
+		if not (entry is Dictionary):
+			continue
+		var d: Dictionary = entry as Dictionary
+		var item_name: String = str(d.get("name", "Eşya"))
+		var qty: int = int(d.get("quantity", 1))
+		parts.append("%s x%d" % [item_name, qty])
+	return parts
 
 
 func _emit_log(message: String) -> void:

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_li45e"]
+
+[resource]
+script = ExtResource("1_li45e")
+id = "savasci_02_ikili_darbe"
+display_name = "İkili Darbe"
+description = "Art arda iki sert darbe ile düşmanın gardını kırar."
+mana_cost = 12
+power_multiplier = 1.55
+flat_bonus_damage = 8
+required_level = 5
+branch_name = "Savaşçı"
+prerequisite_ids = Array[String](["savasci_01_sert_kesik"])

@@ -40,17 +40,21 @@ static func populate_test_items(state: CharacterState) -> void:
 			var instance: ItemInstance = ItemInstance.new(tmpl, quantity)
 			state.inventory.add_item(instance)
 
-	if state.active_skills.is_empty():
-		var starter_skills: Array[SkillData] = []
-		for skill_path: String in STARTER_SKILL_PATHS:
-			if not ResourceLoader.exists(skill_path):
-				push_warning("StarterGear: missing starter skill at %s" % skill_path)
-				continue
-			var loaded_skill: Resource = ResourceLoader.load(skill_path)
-			if loaded_skill is SkillData:
-				starter_skills.append(loaded_skill as SkillData)
-		if not starter_skills.is_empty():
-			state.set_active_skills(starter_skills)
+	var loaded_starters: Array[SkillData] = []
+	for skill_path: String in STARTER_SKILL_PATHS:
+		if not ResourceLoader.exists(skill_path):
+			push_warning("StarterGear: missing starter skill at %s" % skill_path)
+			continue
+		var loaded_skill: Resource = ResourceLoader.load(skill_path)
+		if loaded_skill is SkillData:
+			var skill_res: SkillData = loaded_skill as SkillData
+			loaded_starters.append(skill_res)
+			if not skill_res.id.is_empty() and not state.is_skill_unlocked(skill_res.id):
+				state.unlocked_skills.append(skill_res.id)
 
+	if state.active_skills.is_empty() and not loaded_starters.is_empty():
+		state.set_active_skills(loaded_starters)
+
+	state.recalculate_derived_stats(false)
 	state.current_hp = BattleCalculator.get_player_max_hp(state)
 	state.current_mana = BattleCalculator.get_player_max_mana(state)

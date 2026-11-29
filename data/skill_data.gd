@@ -15,3 +15,4 @@ enum TargetType { SINGLE, AOE }
 @export var flat_bonus_damage: int = 0
 @export var required_level: int = 1
 @export var branch_name: String = ""
+@export var prerequisite_ids: Array[String] = []

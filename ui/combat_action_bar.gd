@@ -55,6 +55,12 @@ func _ready() -> void:
 			EventBus.battle_target_selected.connect(_on_battle_target_selected)
 		if not EventBus.battle_result_ready.is_connected(_on_battle_result_ready):
 			EventBus.battle_result_ready.connect(_on_battle_result_ready)
+		if not EventBus.skills_updated.is_connected(_on_skills_updated):
+			EventBus.skills_updated.connect(_on_skills_updated)
+		if not EventBus.stats_updated.is_connected(_on_stats_updated):
+			EventBus.stats_updated.connect(_on_stats_updated)
+
+	refresh_loadout_from_state()
 
 
 func _bind_buttons() -> void:
@@ -146,6 +152,71 @@ func _on_battle_result_ready(is_victory: bool, summary: String) -> void:
 func _on_continue_pressed() -> void:
 	if battle_manager != null:
 		battle_manager.confirm_battle_exit()
+
+
+func _on_skills_updated() -> void:
+	refresh_loadout_from_state()
+
+
+func _on_stats_updated() -> void:
+	refresh_loadout_from_state()
+
+
+## Synchronizes the 10 combat skill buttons and player HP/MP vitals from CharacterState.
+func refresh_loadout_from_state() -> void:
+	if battle_manager != null and not _last_snapshot.is_empty():
+		_apply_snapshot(battle_manager.get_battle_snapshot())
+		return
+
+	var state: CharacterState = _resolve_character_state()
+	if state == null:
+		return
+
+	var player_max_hp: int = maxi(1, state.max_hp)
+	var player_hp: int = clampi(state.current_hp, 0, player_max_hp)
+	var player_max_mana: int = maxi(1, state.max_mp)
+	var player_mana: int = clampi(state.current_mana, 0, player_max_mana)
+
+	if player_hp_bar != null:
+		player_hp_bar.max_value = float(player_max_hp)
+		player_hp_bar.value = float(player_hp)
+	if player_hp_label != null:
+		player_hp_label.text = "HP: %d / %d" % [player_hp, player_max_hp]
+
+	if player_mana_bar != null:
+		player_mana_bar.max_value = float(player_max_mana)
+		player_mana_bar.value = float(player_mana)
+	if player_mana_label != null:
+		player_mana_label.text = "MP: %d / %d" % [player_mana, player_max_mana]
+
+	var equipped: Array[SkillData] = state.equipped_active_skills
+	for i: int in range(_skill_buttons.size()):
+		var btn: Button = _skill_buttons[i]
+		if i < equipped.size() and equipped[i] != null:
+			var skill: SkillData = equipped[i]
+			var skill_name: String = skill.display_name if not skill.display_name.is_empty() else skill.id
+			var mana_cost: int = maxi(0, skill.mana_cost)
+			var is_magic: bool = (skill.damage_type == SkillData.DamageType.MAGIC)
+			_apply_skill_slot_visual(btn, skill_name, mana_cost, false, is_magic)
+			btn.tooltip_text = skill.description if not skill.description.is_empty() else skill_name
+			btn.disabled = true
+		else:
+			_apply_skill_slot_visual(btn, "", 0, true, false)
+			btn.tooltip_text = ""
+			btn.disabled = true
+
+
+func _resolve_character_state() -> CharacterState:
+	if battle_manager != null:
+		var active_state: CharacterState = battle_manager.get_character_state()
+		if active_state != null:
+			return active_state
+		if battle_manager.player != null:
+			return battle_manager.player.character_state
+	var snapshot_state: Variant = _last_snapshot.get("player_state", null)
+	if snapshot_state is CharacterState:
+		return snapshot_state as CharacterState
+	return null
 
 
 func _on_basic_attack_pressed() -> void:

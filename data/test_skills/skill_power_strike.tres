@@ -10,3 +10,4 @@ description = "Tek hedefe güçlü fiziksel darbe vurur."
 mana_cost = 10
 power_multiplier = 1.5
 flat_bonus_damage = 4
+branch_name = "Savaşçı"

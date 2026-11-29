@@ -14,6 +14,12 @@ signal inventory_updated()
 ## Emitted when equipped armor, weapons, necklaces, or rings change.
 signal equipment_changed()
 
+## Emitted when character stats, level, or derived attributes update.
+signal stats_updated()
+
+## Emitted when skill unlocks or active skill loadout change.
+signal skills_updated()
+
 ## Emitted when a world trigger or monster initiates combat.
 signal battle_requested(enemies: Array[Dictionary], player_initiated: bool)
 

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="MonsterData" format=3]
+
+[ext_resource type="Resource" path="res://data/test_items/potion_health.tres" id="1_sl735"]
+[ext_resource type="Resource" path="res://data/test_items/chest_leather.tres" id="2_644qi"]
+[ext_resource type="Script" path="res://data/monster_data.gd" id="3_3yr64"]
+
+[resource]
+script = ExtResource("3_3yr64")
+id = "forest_rabbit"
+monster_name = "Orman Tavşanı"
+aggro_radius = 0.0
+move_speed = 80.0
+max_hp = 35
+physical_attack = 6
+magic_resistance = 1
+xp_reward = 25
+gold_reward = 8
+drop_table = Array[Dictionary]([{
+"chance": 45.0,
+"item": ExtResource("1_sl735"),
+"quantity": 1
+}, {
+"chance": 15.0,
+"item": ExtResource("2_644qi"),
+"quantity": 1
+}])
+visual_color = Color(0.84, 0.79, 0.68, 1)

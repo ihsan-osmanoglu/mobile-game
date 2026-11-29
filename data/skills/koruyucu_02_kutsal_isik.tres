@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://data/skill_data.gd" id="1_8khph"]
+
+[resource]
+script = ExtResource("1_8khph")
+id = "koruyucu_02_kutsal_isik"
+display_name = "Kutsal Işık"
+description = "Işık mührüyle tek düşmanı cezalandırır ve büyü hasarı verir."
+mana_cost = 11
+damage_type = 1
+power_multiplier = 1.45
+flat_bonus_damage = 9
+required_level = 5
+branch_name = "Koruyucu"
+prerequisite_ids = Array[String](["koruyucu_01_kalkan_vurusu"])
