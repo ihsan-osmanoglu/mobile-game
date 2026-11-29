@@ -66,6 +66,12 @@ func _ready() -> void:
 			EventBus.inventory_updated.connect(refresh_ui)
 		if not EventBus.equipment_changed.is_connected(refresh_ui):
 			EventBus.equipment_changed.connect(refresh_ui)
+		if not EventBus.game_loaded.is_connected(_on_game_loaded):
+			EventBus.game_loaded.connect(_on_game_loaded)
+		if not EventBus.battle_started.is_connected(_on_battle_started):
+			EventBus.battle_started.connect(_on_battle_started)
+		if not EventBus.battle_ended.is_connected(_on_battle_ended):
+			EventBus.battle_ended.connect(_on_battle_ended)
 
 	if player != null and player.character_state != null:
 		set_character_state(player.character_state)
@@ -449,3 +455,19 @@ func _apply_item_to_button(
 func _set_feedback(message: String) -> void:
 	if feedback_label != null:
 		feedback_label.text = message
+
+
+func _on_game_loaded(_save_path: String) -> void:
+	if player != null:
+		_character_state = player.character_state
+	refresh_ui()
+
+
+func _on_battle_started(_snapshot: Dictionary) -> void:
+	set_window_open(false)
+	visible = false
+
+
+func _on_battle_ended(_is_victory: bool) -> void:
+	set_window_open(false)
+	visible = true

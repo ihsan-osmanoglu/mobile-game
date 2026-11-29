@@ -41,6 +41,8 @@ var _float_stagger_index: int = 0
 
 
 func _ready() -> void:
+	layer = maxi(layer, 5)
+	visible = false
 	_cache_enemy_slots()
 
 	if _player_state != null and _player_rig != null:
@@ -114,6 +116,7 @@ func _cache_enemy_slots() -> void:
 func _on_battle_started(snapshot: Dictionary) -> void:
 	_kill_active_tweens()
 	_reset_player_visuals()
+	layer = maxi(layer, 5)
 	visible = true
 
 	var state_variant: Variant = snapshot.get("player_state", null)

@@ -1,8 +1,7 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://battle/battle_arena.gd" id="1_nln3a"]
+[ext_resource type="Script" path="res://battle/battle_arena.gd" id="1_722ym"]
 [ext_resource type="PackedScene" path="res://entities/player_rig.tscn" id="2_u6tru"]
-[ext_resource type="Script" path="res://entities/player_rig.gd" id="3_nnu6j"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1odmp"]
 bg_color = Color(0.12, 0.1, 0.12, 0.95)
@@ -19,8 +18,9 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [node name="BattleArena" type="CanvasLayer" unique_id=366114104]
+layer = 5
 visible = false
-script = ExtResource("1_nln3a")
+script = ExtResource("1_722ym")
 
 [node name="ArenaBackdrop" type="ColorRect" parent="." unique_id=681892542]
 anchors_preset = 15
@@ -57,6 +57,8 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 
 [node name="PlayerAnchor" type="Control" parent="ArenaStage" unique_id=610882261]
@@ -72,9 +74,8 @@ position = Vector2(0, 62)
 color = Color(0.04, 0.04, 0.06, 0.55)
 polygon = PackedVector2Array(46, 0, 42.49846, 4.592201, 32.526913, 8.485281, 17.603437, 11.086555, 2.8166876e-15, 12, -17.603437, 11.086555, -32.526913, 8.485281, -42.49846, 4.592201, -46, 1.4695761e-15, -42.49846, -4.592201, -32.526913, -8.485281, -17.603437, -11.086555, -8.4500625e-15, -12, 17.603437, -11.086555, 32.526913, -8.485281, 42.49846, -4.592201)
 
-[node name="PlayerRig" type="Node2D" parent="ArenaStage/PlayerAnchor" unique_id=839871821 instance=ExtResource("2_u6tru")]
+[node name="PlayerRig" parent="ArenaStage/PlayerAnchor" unique_id=839871821 instance=ExtResource("2_u6tru")]
 scale = Vector2(2.2, 2.2)
-script = ExtResource("3_nnu6j")
 
 [node name="PlayerFloatSpawn" type="Control" parent="ArenaStage/PlayerAnchor" unique_id=1119787828]
 anchors_preset = 0

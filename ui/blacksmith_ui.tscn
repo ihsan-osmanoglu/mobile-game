@@ -1,0 +1,345 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/blacksmith_ui.gd" id="1_2pc0a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlrld"]
+bg_color = Color(0.11, 0.13, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.42, 0.54, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_snn8r"]
+bg_color = Color(0.08, 0.1, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.38, 0.5, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="BlacksmithUI" type="Control" unique_id=450940171]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_2pc0a")
+
+[node name="BlacksmithWindow" type="Control" parent="." unique_id=310128678]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="BlacksmithWindow" unique_id=1094800045]
+unique_name_in_owner = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="WindowMargin" type="MarginContainer" parent="BlacksmithWindow" unique_id=471549074]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="WindowPanel" type="PanelContainer" parent="BlacksmithWindow/WindowMargin" unique_id=144691404]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_dlrld")
+
+[node name="ContentMargin" type="MarginContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel" unique_id=635580128]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="MainVBox" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin" unique_id=1596626657]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="HeaderBar" type="HBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox" unique_id=1844868210]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/HeaderBar" unique_id=934148719]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Demirci & Tüccar"
+vertical_alignment = 1
+
+[node name="ResourcesLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/HeaderBar" unique_id=1990062648]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 15
+text = "Altın: 0  |  Taş: 0  |  Efsun Kağıdı: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/HeaderBar" unique_id=2018011634]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 48)
+layout_mode = 2
+text = "Kapat"
+
+[node name="TabBar" type="HBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox" unique_id=384882719]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="BlacksmithTabButton" type="Button" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/TabBar" unique_id=1296665668]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+text = "Demirci"
+
+[node name="MerchantTabButton" type="Button" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/TabBar" unique_id=95630961]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+toggle_mode = true
+text = "Tüccar"
+
+[node name="FeedbackLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/TabBar" unique_id=1633020992]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="BlacksmithPanel" type="HBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox" unique_id=253776765]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="LeftPanel" type="PanelContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel" unique_id=892901107]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+theme_override_styles/panel = SubResource("StyleBoxFlat_snn8r")
+
+[node name="LeftMargin" type="MarginContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/LeftPanel" unique_id=1715151467]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="LeftVBox" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/LeftPanel/LeftMargin" unique_id=1496371163]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ListHeader" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/LeftPanel/LeftMargin/LeftVBox" unique_id=1663233298]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Çantadaki Ekipmanlar"
+
+[node name="BlacksmithItemScroll" type="ScrollContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/LeftPanel/LeftMargin/LeftVBox" unique_id=2118396116]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BlacksmithItemList" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/LeftPanel/LeftMargin/LeftVBox/BlacksmithItemScroll" unique_id=2142259901]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="RightPanel" type="PanelContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel" unique_id=533204486]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.25
+theme_override_styles/panel = SubResource("StyleBoxFlat_snn8r")
+
+[node name="RightMargin" type="MarginContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel" unique_id=670283414]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="RightVBox" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin" unique_id=1658609984]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SelectedTitleLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=1079478565]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Seçili Eşya: Yok"
+
+[node name="SelectedStatsLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=944341070]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Soldan bir ekipman seçin."
+autowrap_mode = 3
+
+[node name="DetailsSeparator" type="HSeparator" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=1322199886]
+layout_mode = 2
+
+[node name="UpgradeInfoLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=315457594]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="EnchantInfoLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=1556613658]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="FusionRow" type="HBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=42626494]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="FusionInfoLabel" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox/FusionRow" unique_id=2010590971]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="PairCycleButton" type="Button" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox/FusionRow" unique_id=582067949]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(140, 48)
+layout_mode = 2
+text = "2. Kolye"
+
+[node name="DetailsSpacer" type="Control" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=236997382]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BlacksmithActionsRow" type="HBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox" unique_id=1921920996]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UpgradeButton" type="Button" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox/BlacksmithActionsRow" unique_id=1681687785]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "+ Bas"
+
+[node name="EnchantButton" type="Button" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox/BlacksmithActionsRow" unique_id=921596259]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(120, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Efsun Bas"
+
+[node name="FusionButton" type="Button" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/BlacksmithPanel/RightPanel/RightMargin/RightVBox/BlacksmithActionsRow" unique_id=253662211]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Kolye Birleştir"
+
+[node name="MerchantPanel" type="HBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox" unique_id=1049442835]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="ShopPanel" type="PanelContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel" unique_id=1421706432]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_snn8r")
+
+[node name="ShopMargin" type="MarginContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/ShopPanel" unique_id=1351024288]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ShopVBox" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/ShopPanel/ShopMargin" unique_id=1654555638]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShopHeader" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/ShopPanel/ShopMargin/ShopVBox" unique_id=347259305]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Dükkan (Satın Al)"
+
+[node name="ShopScroll" type="ScrollContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/ShopPanel/ShopMargin/ShopVBox" unique_id=1725484340]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ShopList" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/ShopPanel/ShopMargin/ShopVBox/ShopScroll" unique_id=790768584]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="SellPanel" type="PanelContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel" unique_id=181998843]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_snn8r")
+
+[node name="SellMargin" type="MarginContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/SellPanel" unique_id=1762282052]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="SellVBox" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/SellPanel/SellMargin" unique_id=771190093]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SellHeader" type="Label" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/SellPanel/SellMargin/SellVBox" unique_id=1117588355]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Çantadan Sat"
+
+[node name="SellScroll" type="ScrollContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/SellPanel/SellMargin/SellVBox" unique_id=1493741670]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SellList" type="VBoxContainer" parent="BlacksmithWindow/WindowMargin/WindowPanel/ContentMargin/MainVBox/MerchantPanel/SellPanel/SellMargin/SellVBox/SellScroll" unique_id=1719045515]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8

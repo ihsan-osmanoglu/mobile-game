@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ItemTemplate" format=3]
+
+[ext_resource type="Script" path="res://data/item_template.gd" id="1_enc01"]
+
+[sub_resource type="Gradient" id="Gradient_enc01"]
+colors = PackedColorArray(0.68, 0.28, 0.92, 1, 0.68, 0.28, 0.92, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_enc01"]
+gradient = SubResource("Gradient_enc01")
+width = 16
+height = 16
+
+[resource]
+script = ExtResource("1_enc01")
+id = "enchant_scroll"
+display_name = "Efsun Kağıdı"
+item_type = 6
+size_class = 0
+sell_price = 40
+icon_texture = SubResource("GradientTexture2D_enc01")
+equip_texture = SubResource("GradientTexture2D_enc01")

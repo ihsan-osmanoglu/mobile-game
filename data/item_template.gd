@@ -16,7 +16,7 @@ const STACK_LIMIT_LARGE: int = 5
 @export var armor_slot: ArmorSlot = ArmorSlot.NONE
 @export var size_class: SizeClass = SizeClass.SMALL
 @export var required_level: int = 1
-@export var max_upgrade_level: int = 10
+@export var max_upgrade_level: int = 9
 
 @export_group("Stat Bonuses")
 @export var bonus_str: int = 0
@@ -49,3 +49,7 @@ func get_max_stack() -> int:
 		SizeClass.LARGE:
 			return STACK_LIMIT_LARGE
 	return STACK_LIMIT_SMALL
+
+
+func get_max_upgrade_level() -> int:
+	return mini(9, maxi(0, max_upgrade_level))

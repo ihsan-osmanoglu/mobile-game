@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/save_menu_ui.gd" id="1_xert1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8yw2p"]
+bg_color = Color(0.11, 0.13, 0.17, 0.96)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.42, 0.54, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13x3y"]
+bg_color = Color(0.08, 0.1, 0.14, 0.92)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3, 0.38, 0.5, 0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="SaveMenuUI" type="Control" unique_id=1906776590]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_xert1")
+
+[node name="SystemToggleButton" type="Button" parent="." unique_id=1808065069]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 48)
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -420.0
+offset_top = 16.0
+offset_right = -288.0
+offset_bottom = 64.0
+grow_horizontal = 0
+text = "Sistem / Kayıt"
+
+[node name="SaveWindow" type="Control" parent="." unique_id=721318636]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dimmer" type="ColorRect" parent="SaveWindow" unique_id=759293297]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="SaveWindow" unique_id=682913089]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WindowPanel" type="PanelContainer" parent="SaveWindow/CenterContainer" unique_id=1189554364]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8yw2p")
+
+[node name="ContentMargin" type="MarginContainer" parent="SaveWindow/CenterContainer/WindowPanel" unique_id=1469732465]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 18
+
+[node name="MainVBox" type="VBoxContainer" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin" unique_id=945397742]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderBar" type="HBoxContainer" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox" unique_id=2110639516]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox/HeaderBar" unique_id=1936953646]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Sistem & Kayıt"
+vertical_alignment = 1
+
+[node name="CloseButton" type="Button" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox/HeaderBar" unique_id=1105510761]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(76, 48)
+layout_mode = 2
+text = "Kapat"
+
+[node name="SummaryPanel" type="PanelContainer" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox" unique_id=458641251]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_13x3y")
+
+[node name="SummaryMargin" type="MarginContainer" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox/SummaryPanel" unique_id=434350407]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="SummaryLabel" type="Label" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox/SummaryPanel/SummaryMargin" unique_id=368557089]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Henüz kayıt dosyası yok."
+autowrap_mode = 3
+
+[node name="ButtonsVBox" type="VBoxContainer" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox" unique_id=381139758]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ManualSaveButton" type="Button" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox/ButtonsVBox" unique_id=1382933738]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Manuel Kaydet"
+
+[node name="LoadSaveButton" type="Button" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox/ButtonsVBox" unique_id=295641000]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Kaydı Yükle"
+
+[node name="NewGameButton" type="Button" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox/ButtonsVBox" unique_id=172657235]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Yeni Oyun (Kaydı Sıfırla)"
+
+[node name="FeedbackLabel" type="Label" parent="SaveWindow/CenterContainer/WindowPanel/ContentMargin/MainVBox" unique_id=1936477681]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+autowrap_mode = 3

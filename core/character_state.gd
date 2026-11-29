@@ -544,6 +544,7 @@ func to_dict() -> Dictionary:
 		"unspent_stat_points": unspent_stat_points,
 		"unspent_skill_points": unspent_skill_points,
 		"current_hp": current_hp,
+		"current_mp": current_mana,
 		"current_mana": current_mana,
 		"armor_slots": serialized_armor,
 		"weapon_slots": serialized_weapons,
@@ -551,6 +552,7 @@ func to_dict() -> Dictionary:
 		"rings": serialized_rings,
 		"unlocked_skills": unlocked_skills.duplicate(),
 		"active_skill_ids": serialized_skill_ids,
+		"equipped_active_skills": serialized_skill_ids.duplicate(),
 		"inventory": inventory.to_dict(),
 	}
 
@@ -599,7 +601,10 @@ static func from_dict(
 	state.unspent_stat_points = maxi(0, _read_int(data, "unspent_stat_points", 0))
 	state.unspent_skill_points = maxi(0, _read_int(data, "unspent_skill_points", 0))
 	state.current_hp = maxi(0, _read_int(data, "current_hp", 200))
-	state.current_mana = maxi(0, _read_int(data, "current_mana", 100))
+	if data.has("current_mp"):
+		state.current_mana = maxi(0, _read_int(data, "current_mp", 100))
+	else:
+		state.current_mana = maxi(0, _read_int(data, "current_mana", 100))
 
 	# Restore 8 armor slots with type & slot consistency checks.
 	var raw_armor: Variant = data.get("armor_slots", {})

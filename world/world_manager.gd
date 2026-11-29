@@ -23,11 +23,14 @@ const SPAWN_POINTS_NODE_NAME: NodePath = ^"SpawnPoints"
 ## Persistent player instance repositioned on zone transitions.
 @export var player: PlayerController
 
+var current_zone_path: String = ""
 var _current_zone: Node = null
 var _is_transitioning: bool = false
 
 
 func _ready() -> void:
+	if not is_in_group(&"world_manager"):
+		add_to_group(&"world_manager")
 	if zone_container == null:
 		push_error("WorldManager requires 'zone_container' to be assigned.")
 		return
@@ -37,13 +40,40 @@ func _ready() -> void:
 
 	if not EventBus.zone_change_requested.is_connected(_on_zone_change_requested):
 		EventBus.zone_change_requested.connect(_on_zone_change_requested)
+	if not EventBus.battle_started.is_connected(_on_battle_started):
+		EventBus.battle_started.connect(_on_battle_started)
+	if not EventBus.battle_ended.is_connected(_on_battle_ended):
+		EventBus.battle_ended.connect(_on_battle_ended)
 
-	if not initial_scene_path.is_empty():
+	if SaveManager != null and SaveManager.has_save():
+		_load_saved_or_initial.call_deferred()
+	elif not initial_scene_path.is_empty():
 		load_zone.call_deferred(initial_scene_path, initial_spawn_point)
 
 
 ## Replaces the active zone with `target_scene_path` and places the player at `spawn_point_name`.
 func load_zone(target_scene_path: String, spawn_point_name: String = DEFAULT_SPAWN_NAME) -> void:
+	_load_zone_internal(target_scene_path, spawn_point_name, false, Vector2.ZERO)
+
+
+## Replaces the active zone with `target_scene_path` and places the player directly at `world_pos`.
+func load_zone_at_position(target_scene_path: String, world_pos: Vector2) -> void:
+	_load_zone_internal(target_scene_path, DEFAULT_SPAWN_NAME, true, world_pos)
+
+
+func _load_saved_or_initial() -> void:
+	if SaveManager != null and SaveManager.load_game():
+		return
+	if not initial_scene_path.is_empty():
+		load_zone(initial_scene_path, initial_spawn_point)
+
+
+func _load_zone_internal(
+	target_scene_path: String,
+	spawn_point_name: String,
+	use_world_pos: bool,
+	world_pos: Vector2
+) -> void:
 	if _is_transitioning:
 		return
 	if zone_container == null or player == null:
@@ -75,20 +105,43 @@ func load_zone(target_scene_path: String, spawn_point_name: String = DEFAULT_SPA
 		_current_zone.queue_free()
 		_current_zone = null
 
-	var resolved_spawn: String = spawn_point_name if not spawn_point_name.is_empty() else DEFAULT_SPAWN_NAME
-	var spawn_pos: Vector2 = _get_spawn_world_position(new_zone, resolved_spawn, target_scene_path)
+	var spawn_pos: Vector2 = world_pos
+	if not use_world_pos:
+		var resolved_spawn: String = spawn_point_name if not spawn_point_name.is_empty() else DEFAULT_SPAWN_NAME
+		spawn_pos = _get_spawn_world_position(new_zone, resolved_spawn, target_scene_path)
 	# Reposition player before adding new_zone so Area2D portals never overlap at the previous zone's coordinates.
 	player.set_spawn_position(spawn_pos)
 
 	zone_container.add_child(new_zone)
 	_current_zone = new_zone
+	current_zone_path = target_scene_path
 	_is_transitioning = false
+	if EventBus != null:
+		EventBus.zone_loaded.emit(target_scene_path)
 
 
 func _on_zone_change_requested(target_scene_path: String, spawn_point_name: String) -> void:
 	if _is_transitioning:
 		return
 	load_zone.call_deferred(target_scene_path, spawn_point_name)
+
+
+func _on_battle_started(_snapshot: Dictionary) -> void:
+	if zone_container != null:
+		zone_container.visible = false
+	if _current_zone is CanvasItem:
+		(_current_zone as CanvasItem).visible = false
+	if player != null:
+		player.visible = false
+
+
+func _on_battle_ended(_is_victory: bool) -> void:
+	if zone_container != null:
+		zone_container.visible = true
+	if _current_zone is CanvasItem:
+		(_current_zone as CanvasItem).visible = true
+	if player != null:
+		player.visible = true
 
 
 func _get_spawn_world_position(zone_root: Node, spawn_point_name: String, scene_path: String) -> Vector2:

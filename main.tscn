@@ -1,79 +1,52 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://entities/player.tscn" id="1_lquwl"]
-[ext_resource type="Script" path="res://entities/player_controller.gd" id="2_7mycd"]
-[ext_resource type="Script" path="res://world/world_manager.gd" id="3_272bh"]
-[ext_resource type="PackedScene" path="res://ui/inventory_ui.tscn" id="4_5vw27"]
-[ext_resource type="PackedScene" path="res://battle/battle_scene.tscn" id="4_kek77"]
-[ext_resource type="Script" path="res://battle/battle_manager.gd" id="5_4c57u"]
-[ext_resource type="Script" path="res://ui/inventory_ui.gd" id="5_kek77"]
-[ext_resource type="PackedScene" path="res://ui/exploration_hud.tscn" id="6_ycdy4"]
-[ext_resource type="Script" path="res://ui/exploration_hud.gd" id="7_w48qg"]
-[ext_resource type="PackedScene" path="res://ui/combat_action_bar.tscn" id="8_efxa6"]
-[ext_resource type="Script" path="res://ui/combat_action_bar.gd" id="9_dg77c"]
-[ext_resource type="PackedScene" path="res://ui/character_progression_ui.tscn" id="10_efxa6"]
-[ext_resource type="Script" path="res://ui/character_progression_ui.gd" id="11_dg77c"]
+[ext_resource type="PackedScene" path="res://entities/player.tscn" id="1_kek77"]
+[ext_resource type="Script" path="res://world/world_manager.gd" id="2_4c57u"]
+[ext_resource type="PackedScene" path="res://battle/battle_scene.tscn" id="3_efxa6"]
+[ext_resource type="PackedScene" path="res://ui/exploration_hud.tscn" id="4_dg77c"]
+[ext_resource type="PackedScene" path="res://ui/inventory_ui.tscn" id="5_ycdy4"]
+[ext_resource type="PackedScene" path="res://ui/character_progression_ui.tscn" id="6_w48qg"]
+[ext_resource type="PackedScene" path="res://ui/blacksmith_ui.tscn" id="7_vivmo"]
+[ext_resource type="PackedScene" path="res://ui/save_menu_ui.tscn" id="8_2cqfq"]
+[ext_resource type="PackedScene" path="res://ui/combat_action_bar.tscn" id="9_yaehf"]
 
-[node name="Main" type="Node2D" unique_id=1059620019]
+[node name="Main" type="Node2D" unique_id=928967179]
 
-[node name="ZoneContainer" type="Node2D" parent="." unique_id=833673185]
+[node name="ZoneContainer" type="Node2D" parent="." unique_id=162536419]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=1923641246 instance=ExtResource("1_lquwl")]
-script = ExtResource("2_7mycd")
+[node name="Player" parent="." unique_id=1923641246 instance=ExtResource("1_kek77")]
 
-[node name="WorldManager" type="Node" parent="." unique_id=604649597 node_paths=PackedStringArray("zone_container", "player")]
-script = ExtResource("3_272bh")
+[node name="WorldManager" type="Node" parent="." unique_id=1653631191 node_paths=PackedStringArray("zone_container", "player")]
+script = ExtResource("2_4c57u")
 zone_container = NodePath("../ZoneContainer")
 player = NodePath("../Player")
 
-[node name="BattleScene" type="Node" parent="." unique_id=2134619241 node_paths=PackedStringArray("player") instance=ExtResource("4_kek77")]
-script = ExtResource("5_4c57u")
+[node name="BattleScene" parent="." unique_id=808714565 node_paths=PackedStringArray("player") instance=ExtResource("3_efxa6")]
 player = NodePath("../Player")
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=436420160]
+[node name="UI" type="CanvasLayer" parent="." unique_id=359249264]
 layer = 2
 
-[node name="ExplorationHUD" type="Control" parent="UI" unique_id=1930117341 node_paths=PackedStringArray("player") instance=ExtResource("6_ycdy4")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("7_w48qg")
+[node name="ExplorationHUD" parent="UI" unique_id=1930117341 node_paths=PackedStringArray("player") instance=ExtResource("4_dg77c")]
 player = NodePath("../../Player")
 
-[node name="InventoryUI" type="Control" parent="UI" unique_id=1179662302 node_paths=PackedStringArray("player") instance=ExtResource("4_5vw27")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("5_kek77")
+[node name="InventoryUI" parent="UI" unique_id=1179662302 node_paths=PackedStringArray("player") instance=ExtResource("5_ycdy4")]
 player = NodePath("../../Player")
 
-[node name="CombatActionBar" type="Control" parent="UI" unique_id=1208464471 node_paths=PackedStringArray("battle_manager") instance=ExtResource("8_efxa6")]
-visible = false
-layout_mode = 3
+[node name="CharacterProgressionUI" parent="UI" unique_id=461583492 node_paths=PackedStringArray("player") instance=ExtResource("6_w48qg")]
+player = NodePath("../../Player")
+
+[node name="BlacksmithUI" parent="UI" unique_id=450940171 node_paths=PackedStringArray("player") instance=ExtResource("7_vivmo")]
 anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+player = NodePath("../../Player")
+
+[node name="SaveMenuUI" parent="UI" unique_id=1906776590 node_paths=PackedStringArray("player") instance=ExtResource("8_2cqfq")]
+player = NodePath("../../Player")
+
+[node name="CombatUI" type="CanvasLayer" parent="." unique_id=689327290]
+layer = 10
+
+[node name="CombatActionBar" parent="CombatUI" unique_id=1208464471 node_paths=PackedStringArray("battle_manager") instance=ExtResource("9_yaehf")]
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("9_dg77c")
 battle_manager = NodePath("../../BattleScene")
-
-[node name="CharacterProgressionUI" type="Control" parent="UI" unique_id=461583492 node_paths=PackedStringArray("player") instance=ExtResource("10_efxa6")]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-script = ExtResource("11_dg77c")
-player = NodePath("../../Player")

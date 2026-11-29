@@ -43,3 +43,24 @@ signal battle_result_ready(is_victory: bool, summary: String)
 
 ## Emitted when the active enemy target slot changes in battle.
 signal battle_target_selected(target_index: int)
+
+## Emitted when the player interacts with the Blacksmith/Merchant NPC.
+signal blacksmith_interaction_started(tab_mode: String)
+
+## Emitted when the player's gold amount changes.
+signal gold_updated(new_gold: int)
+
+## Emitted after game state is successfully saved to disk.
+signal game_saved(save_path: String)
+
+## Emitted after game state is loaded or reset to a new game.
+signal game_loaded(save_path: String)
+
+## Emitted when a blacksmith upgrade, enchant, or fusion succeeds.
+signal blacksmith_action_completed(action_name: String)
+
+## Emitted when a character advances to a higher level.
+signal level_up_achieved(new_level: int)
+
+## Emitted when WorldManager finishes loading and adding a zone scene.
+signal zone_loaded(scene_path: String)

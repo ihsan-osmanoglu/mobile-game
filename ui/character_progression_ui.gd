@@ -86,6 +86,8 @@ func _ready() -> void:
 			EventBus.battle_started.connect(_on_battle_started)
 		if not EventBus.battle_ended.is_connected(_on_battle_ended):
 			EventBus.battle_ended.connect(_on_battle_ended)
+		if not EventBus.game_loaded.is_connected(_on_game_loaded):
+			EventBus.game_loaded.connect(_on_game_loaded)
 
 	if player != null and player.character_state != null:
 		set_character_state(player.character_state)
@@ -319,6 +321,12 @@ func _on_battle_ended(_is_victory: bool) -> void:
 	visible = true
 
 
+func _on_game_loaded(_save_path: String) -> void:
+	if player != null:
+		_character_state = player.character_state
+	refresh_ui()
+
+
 func _on_stat_plus_pressed(stat_key: String) -> void:
 	if _character_state == null:
 		return
@@ -500,7 +508,9 @@ func _refresh_skill_tree() -> void:
 
 
 func _refresh_loadout_slots() -> void:
-	var equipped: Array[SkillData] = _character_state.equipped_active_skills if _character_state != null else []
+	var equipped: Array[SkillData] = []
+	if _character_state != null:
+		equipped = _character_state.equipped_active_skills
 	if loadout_header != null:
 		loadout_header.text = "Aktif Skill Yuvaları (%d/%d) — Çıkarmak için yuvaya tıkla" % [
 			equipped.size(),

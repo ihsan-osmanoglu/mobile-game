@@ -29,8 +29,12 @@ func _ready() -> void:
 			EventBus.equipment_changed.connect(refresh_hud)
 		if not EventBus.inventory_updated.is_connected(refresh_hud):
 			EventBus.inventory_updated.connect(refresh_hud)
+		if not EventBus.gold_updated.is_connected(_on_gold_updated):
+			EventBus.gold_updated.connect(_on_gold_updated)
 		if not EventBus.zone_change_requested.is_connected(_on_zone_change_requested):
 			EventBus.zone_change_requested.connect(_on_zone_change_requested)
+		if not EventBus.game_loaded.is_connected(_on_game_loaded):
+			EventBus.game_loaded.connect(_on_game_loaded)
 
 	if player != null and player.character_state != null:
 		set_character_state(player.character_state)
@@ -99,4 +103,14 @@ func _on_battle_ended(_is_victory: bool) -> void:
 
 
 func _on_zone_change_requested(_target_scene_path: String, _spawn_point_name: String) -> void:
+	refresh_hud()
+
+
+func _on_gold_updated(_new_gold: int) -> void:
+	refresh_hud()
+
+
+func _on_game_loaded(_save_path: String) -> void:
+	if player != null:
+		_character_state = player.character_state
 	refresh_hud()

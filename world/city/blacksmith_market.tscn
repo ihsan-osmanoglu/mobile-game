@@ -1,9 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://world/zone_portal.gd" id="1_8asc3"]
+[ext_resource type="Script" path="res://world/zone_portal.gd" id="1_0s26f"]
+[ext_resource type="Script" path="res://entities/npc_interactable.gd" id="2_whxdm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0s26f"]
 size = Vector2(140, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_80wi2"]
+size = Vector2(90, 90)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc5mb"]
+size = Vector2(90, 90)
 
 [node name="BlacksmithMarket" type="Node2D" unique_id=1657111789]
 
@@ -30,7 +37,7 @@ position = Vector2(640, 530)
 
 [node name="ToCitySquare" type="Area2D" parent="Portals" unique_id=384461431]
 position = Vector2(640, 650)
-script = ExtResource("1_8asc3")
+script = ExtResource("1_0s26f")
 target_scene_path = "res://world/city/city_square.tscn"
 target_spawn_point = "FromBlacksmith"
 portal_label = "Şehir Meydanı"
@@ -48,3 +55,46 @@ offset_top = -12.0
 offset_right = -60.0
 offset_bottom = -12.0
 text = "Şehir Meydanı"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=120348246]
+
+[node name="BlacksmithMaster" type="Area2D" parent="NPCs" unique_id=2138601301]
+position = Vector2(420, 280)
+script = ExtResource("2_whxdm")
+npc_name = "Demirci Ustası"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/BlacksmithMaster" unique_id=1859025140]
+shape = SubResource("RectangleShape2D_80wi2")
+
+[node name="Visual" type="Polygon2D" parent="NPCs/BlacksmithMaster" unique_id=1389373125]
+color = Color(0.85, 0.45, 0.16, 0.92)
+polygon = PackedVector2Array(-45, -45, 45, -45, 45, 45, -45, 45)
+
+[node name="Label" type="Label" parent="NPCs/BlacksmithMaster" unique_id=1354443841]
+offset_left = -80.0
+offset_top = -72.0
+offset_right = 80.0
+offset_bottom = -48.0
+text = "Demirci Ustası"
+horizontal_alignment = 1
+
+[node name="MerchantNPC" type="Area2D" parent="NPCs" unique_id=71040992]
+position = Vector2(860, 280)
+script = ExtResource("2_whxdm")
+npc_name = "Tüccar"
+tab_mode = "merchant"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/MerchantNPC" unique_id=1132234633]
+shape = SubResource("RectangleShape2D_fc5mb")
+
+[node name="Visual" type="Polygon2D" parent="NPCs/MerchantNPC" unique_id=1749130328]
+color = Color(0.2, 0.68, 0.42, 0.92)
+polygon = PackedVector2Array(-45, -45, 45, -45, 45, 45, -45, 45)
+
+[node name="Label" type="Label" parent="NPCs/MerchantNPC" unique_id=629027298]
+offset_left = -80.0
+offset_top = -72.0
+offset_right = 80.0
+offset_bottom = -48.0
+text = "Tüccar"
+horizontal_alignment = 1
